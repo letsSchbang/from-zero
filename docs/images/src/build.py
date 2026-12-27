@@ -109,12 +109,17 @@ def hero():
          '<div class="tag" style="font-size:40px;line-height:1.38;margin-top:40px;width:760px">Nothing assumed. Everything explained.</div><div class="tag" style="font-size:27px;line-height:1.5;margin-top:22px;width:760px;color:#6d675b">Pick any subject. Get a quick lesson,<br>study notes or a whole book.</div></div>')
     return page(1600, 800, t + b, ".im{border-radius:20px}")
 
-def social():
-    bw, g = 226, 26
-    b = "".join(at(cover(BOOKS[i], bw), 149 + n * (bw + g), 272) for n, i in enumerate((0, 1, 2, 3)))
-    t = ('<div style="position:absolute;left:0;right:0;top:58px;text-align:center"><div class="name" style="font-size:104px">From Zero</div>'
-         '<div class="tag" style="font-size:29px;line-height:1.3;margin-top:20px">Nothing assumed. Everything explained.</div></div>')
-    return page(1280, 640, t + b)
+def social(ledge=506):
+    """Our own covers, standing in a room made with Adobe Firefly (social-room.jpg)."""
+    bw, g = 158, 16
+    bh, x = round(bw * 297 / 210), 1280 - 4 * bw - 3 * g - 62
+    b = "".join(at(cover(BOOKS[i], bw), x + n * (bw + g), ledge - bh) for n, i in enumerate((0, 1, 2, 3)))
+    foot = "".join('<div class="ft" style="left:%dpx;top:%dpx;width:%dpx"></div>' % (x + n * (bw + g) - 4, ledge - 5, bw + 26) for n in range(4))
+    t = ('<div style="position:absolute;left:62px;top:150px;width:480px"><div class="name" style="font-size:100px;margin-left:-4px;white-space:nowrap">From Zero</div>'
+         '<div class="tag" style="font-size:30px;line-height:1.36;margin-top:28px">Nothing assumed.<br>Everything explained.</div></div>')
+    return page(1280, 640, foot + t + b, ".im{background:#f3ecdf url(social-room.jpg) center/cover}"
+                ".ft{position:absolute;height:13px;background:rgba(48,30,10,.55);filter:blur(6px);border-radius:50%}"
+                ".bk{box-shadow:0 0 2px rgba(40,28,12,.3),14px -2px 26px -4px rgba(48,30,10,.38)}")
 
 
 # ---------- pages.png ----------
@@ -173,12 +178,15 @@ def shoot(name, html):
                         "--window-size=%d,%d" % (w, h + 200), "--screenshot=" + str(big), (SRC / (name + ".html")).as_uri()],
                        check=True, capture_output=True, timeout=120)
         im = Image.open(big).convert("RGBA").crop((0, 0, w * 3, h * 3)).resize((w, h), Image.LANCZOS)
-    if name == "social":
-        im = im.convert("RGB")
-    out = OUT / (name + ".png")
-    im.save(out, optimize=True)
-    if out.stat().st_size > 1_000_000:  # GitHub's limit for social images
-        im.quantize(256, method=Image.Quantize.FASTOCTREE).save(out, optimize=True)
+    if name == "social":  # a photo, so JPG: GitHub's limit for sharing pictures is 1 MB
+        out = OUT / "social.jpg"
+        im.convert("RGB").save(out, quality=93, subsampling=0, optimize=True)
+        assert out.stat().st_size < 1_000_000, "too big for GitHub"
+    else:
+        out = OUT / (name + ".png")
+        im.save(out, optimize=True)
+        if out.stat().st_size > 1_000_000:
+            im.quantize(256, method=Image.Quantize.FASTOCTREE).save(out, optimize=True)
     print("%s  %dx%d  %d KB" % (out.name, w, h, out.stat().st_size // 1024))
 
 if __name__ == "__main__":
