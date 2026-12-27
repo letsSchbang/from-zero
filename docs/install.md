@@ -181,7 +181,7 @@ Your books stay where they are. To remove your saved defaults as well, delete th
 
 ## What has been tested
 
-Tested in December 2026 on a Mac, with Claude Code 2.1.358: the plugin files pass the official check, and the shell commands add, install and uninstall From Zero from a folder on the computer. The tool from the zip made a PDF.
+Tested in December 2026 on a Mac, with Claude Code 2.1.358: the plugin files pass the official check, and the shell commands add, install and uninstall From Zero, and installing it from GitHub works. The tool from the zip made a PDF.
 
 Not tested yet:
 
@@ -189,7 +189,7 @@ Not tested yet:
 - uploading the zip to the Claude app, or adding it there from GitHub
 - the Chrome side panel
 - the menus in VS Code, JetBrains and the desktop app
-- downloading and updating from GitHub
+- updating to a newer version from GitHub
 
 Those steps follow the official documentation. If you try one, [tell us how it went](https://github.com/letsSchbang/from-zero/issues).
 
