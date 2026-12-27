@@ -195,4 +195,4 @@ Those steps follow the official documentation. If you try one, [tell us how it w
 
 ## Still stuck?
 
-[Open an issue](https://github.com/letsSchbang/from-zero/issues). Say where you use Claude and what you saw. Leave out anything private.
+Write to Nikhil Mishra at [nikhil.mishra@schbang.com](mailto:nikhil.mishra@schbang.com), or [open an issue](https://github.com/letsSchbang/from-zero/issues). Say where you use Claude and what you saw. An issue is public, so leave out anything private.

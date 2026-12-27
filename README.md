@@ -138,6 +138,10 @@ From Zero is that method, made to work for any subject.
 
 None of these exist yet.
 
+## Need help?
+
+Write to Nikhil Mishra at [nikhil.mishra@schbang.com](mailto:nikhil.mishra@schbang.com), or [open an issue](https://github.com/letsSchbang/from-zero/issues). Say where you use Claude and what you saw. An issue is public, so leave out anything private.
+
 ## Contributing
 
 Corrections, translations and new teaching styles are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
