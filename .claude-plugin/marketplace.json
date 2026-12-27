@@ -1,0 +1,12 @@
+{
+  "name": "from-zero",
+  "description": "From Zero, a skill that teaches any subject from the beginning. By Schbang.",
+  "owner": { "name": "Schbang", "url": "https://github.com/letsSchbang" },
+  "plugins": [
+    {
+      "name": "from-zero",
+      "source": "./",
+      "description": "Nothing assumed. Everything explained. Pick any subject and get a quick lesson, study notes or a whole book, fact-checked and beautifully printed."
+    }
+  ]
+}

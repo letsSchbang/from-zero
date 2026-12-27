@@ -1,0 +1,13 @@
+{
+  "title": "How the Internet Works",
+  "subtitle": "From a tap on your phone to a page on the screen",
+  "author": "",
+  "language": "en",
+  "preset": "curious",
+  "learner": {
+    "goal": "Understand what happens between typing an address and seeing a page",
+    "level": "beginner",
+    "depth": "short"
+  },
+  "design": { "theme": "cloth", "page": "A4" }
+}

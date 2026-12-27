@@ -1,0 +1,35 @@
+{
+  "title": "",
+  "subtitle": "",
+  "author": "",
+  "date": "",
+  "kicker": "",
+  "edition": "",
+  "language": "en",
+  "direction": "ltr",
+  "preset": "curious",
+  "learner": {
+    "goal": "",
+    "level": "beginner",
+    "knows": "",
+    "depth": "full",
+    "voice": "",
+    "examples": ""
+  },
+  "sources": [],
+  "trusted_sites": [],
+  "include": {
+    "diagrams": true,
+    "recap": true,
+    "questions": true,
+    "glossary": true,
+    "sources": true
+  },
+  "design": {
+    "theme": "cloth",
+    "page": "A4",
+    "fonts": { "title": "", "body": "", "label": "", "code": "" },
+    "colors": {}
+  },
+  "labels": {}
+}

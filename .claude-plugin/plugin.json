@@ -1,0 +1,10 @@
+{
+  "name": "from-zero",
+  "version": "0.1.0",
+  "description": "Nothing assumed. Everything explained. Pick any subject and get a quick lesson, study notes or a whole book, fact-checked and beautifully printed.",
+  "author": { "name": "Nikhil Mishra, Schbang", "url": "https://github.com/letsSchbang" },
+  "homepage": "https://github.com/letsSchbang/from-zero",
+  "repository": "https://github.com/letsSchbang/from-zero",
+  "license": "MIT",
+  "keywords": ["learning", "education", "study-notes", "first-principles", "pdf", "book"]
+}

@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src data:;style-src 'unsafe-inline';font-src data:"><title>How the Internet Works</title><style>
+@page front{size:210mm 297mm;margin:25mm 25mm 23mm;background:#fdfbf7;
+@top-left{content:"How the Internet Works";font:600 7pt "Avenir Next","Segoe UI",Inter,"Helvetica Neue",Arial,"Noto Sans","Liberation Sans","Kohinoor Devanagari","Nirmala UI","Noto Sans Devanagari","Lohit Devanagari","SF Arabic","Geeza Pro","Noto Sans Arabic","Noto Naskh Arabic","PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC","WenQuanYi Micro Hei","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,"Noto Sans CJK JP","Noto Sans JP","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR",sans-serif;letter-spacing:.13em;color:#6d675b;text-transform:uppercase;white-space:nowrap}
+@top-right{content:"Contents";font:600 7pt "Avenir Next","Segoe UI",Inter,"Helvetica Neue",Arial,"Noto Sans","Liberation Sans","Kohinoor Devanagari","Nirmala UI","Noto Sans Devanagari","Lohit Devanagari","SF Arabic","Geeza Pro","Noto Sans Arabic","Noto Naskh Arabic","PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC","WenQuanYi Micro Hei","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,"Noto Sans CJK JP","Noto Sans JP","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR",sans-serif;letter-spacing:.13em;color:#6d675b;text-transform:uppercase;white-space:nowrap}
+@bottom-right{content:counter(page);font:500 9pt Charter,"Bitstream Charter","Source Serif 4",Cambria,Georgia,"Noto Serif","Liberation Serif","ITF Devanagari","Kohinoor Devanagari","Noto Serif Devanagari","Nirmala UI",Mangal,"Noto Sans Devanagari","Lohit Devanagari","Noto Naskh Arabic","Geeza Pro","Sakkal Majalla","Traditional Arabic","Noto Sans Arabic","Songti SC","Noto Serif CJK SC","Noto Serif SC",SimSun,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP","Noto Serif JP","MS Mincho",AppleMyungjo,"Noto Serif CJK KR",Batang,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",serif;color:#1b2530}}
+@page frontc{size:210mm 297mm;margin:0;background:#1d2a3a}
+@page s01{size:210mm 297mm;margin:25mm 25mm 23mm;background:#fdfbf7;
+@top-left{content:"How the Internet Works";font:600 7pt "Avenir Next","Segoe UI",Inter,"Helvetica Neue",Arial,"Noto Sans","Liberation Sans","Kohinoor Devanagari","Nirmala UI","Noto Sans Devanagari","Lohit Devanagari","SF Arabic","Geeza Pro","Noto Sans Arabic","Noto Naskh Arabic","PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC","WenQuanYi Micro Hei","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,"Noto Sans CJK JP","Noto Sans JP","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR",sans-serif;letter-spacing:.13em;color:#6d675b;text-transform:uppercase;white-space:nowrap}
+@top-right{content:"From tap to page";font:600 7pt "Avenir Next","Segoe UI",Inter,"Helvetica Neue",Arial,"Noto Sans","Liberation Sans","Kohinoor Devanagari","Nirmala UI","Noto Sans Devanagari","Lohit Devanagari","SF Arabic","Geeza Pro","Noto Sans Arabic","Noto Naskh Arabic","PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC","WenQuanYi Micro Hei","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,"Noto Sans CJK JP","Noto Sans JP","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR",sans-serif;letter-spacing:.13em;color:#6d675b;text-transform:uppercase;white-space:nowrap}
+@bottom-right{content:counter(page);font:500 9pt Charter,"Bitstream Charter","Source Serif 4",Cambria,Georgia,"Noto Serif","Liberation Serif","ITF Devanagari","Kohinoor Devanagari","Noto Serif Devanagari","Nirmala UI",Mangal,"Noto Sans Devanagari","Lohit Devanagari","Noto Naskh Arabic","Geeza Pro","Sakkal Majalla","Traditional Arabic","Noto Sans Arabic","Songti SC","Noto Serif CJK SC","Noto Serif SC",SimSun,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP","Noto Serif JP","MS Mincho",AppleMyungjo,"Noto Serif CJK KR",Batang,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",serif;color:#1b2530}}
+@page s01c{size:210mm 297mm;margin:0;background:#5a2a27}
+
+:root{--ink:#1b2530;--muted:#6d675b;--rule:#d8d0c0;--paper:#fdfbf7;--accent:#a84a14;--blue:#2f5d8a;--green:#2f6b4f;--red:#a3352b;--sand:#efe8da;--tint-accent:#f4ecdf;--tint-blue:#e6edf3;--tint-green:#e6efe6;--tint-red:#f6e6e1;--title:"Hoefler Text","Iowan Old Style",Baskerville,"Palatino Linotype",P052,"TeX Gyre Pagella",Georgia,"Noto Serif","Liberation Serif","ITF Devanagari","Kohinoor Devanagari","Noto Serif Devanagari","Nirmala UI",Mangal,"Noto Sans Devanagari","Lohit Devanagari","Noto Naskh Arabic","Geeza Pro","Sakkal Majalla","Traditional Arabic","Noto Sans Arabic","Songti SC","Noto Serif CJK SC","Noto Serif SC",SimSun,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP","Noto Serif JP","MS Mincho",AppleMyungjo,"Noto Serif CJK KR",Batang,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",serif;--body:Charter,"Bitstream Charter","Source Serif 4",Cambria,Georgia,"Noto Serif","Liberation Serif","ITF Devanagari","Kohinoor Devanagari","Noto Serif Devanagari","Nirmala UI",Mangal,"Noto Sans Devanagari","Lohit Devanagari","Noto Naskh Arabic","Geeza Pro","Sakkal Majalla","Traditional Arabic","Noto Sans Arabic","Songti SC","Noto Serif CJK SC","Noto Serif SC",SimSun,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP","Noto Serif JP","MS Mincho",AppleMyungjo,"Noto Serif CJK KR",Batang,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",serif;--label:"Avenir Next","Segoe UI",Inter,"Helvetica Neue",Arial,"Noto Sans","Liberation Sans","Kohinoor Devanagari","Nirmala UI","Noto Sans Devanagari","Lohit Devanagari","SF Arabic","Geeza Pro","Noto Sans Arabic","Noto Naskh Arabic","PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC","WenQuanYi Micro Hei","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,"Noto Sans CJK JP","Noto Sans JP","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR",sans-serif;--code:Menlo,Consolas,"Cascadia Mono","DejaVu Sans Mono","Liberation Mono","Courier New","Kohinoor Devanagari","Nirmala UI","Noto Sans Devanagari","Lohit Devanagari","SF Arabic","Geeza Pro","Noto Sans Arabic","Noto Naskh Arabic","PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC","WenQuanYi Micro Hei","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,"Noto Sans CJK JP","Noto Sans JP","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR",monospace}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:var(--body);font-size:10.6pt;line-height:1.5;color:var(--ink);margin:0;hyphens:manual;font-variant-numeric:lining-nums}
+section{break-before:page}section:first-child{break-before:auto}
+.cover{height:296.6mm;width:210mm;position:relative;overflow:hidden;break-after:page}
+.cover svg{position:absolute;left:0;top:26mm;width:100%;overflow:visible}
+.cover .tl,.cover .tr{position:absolute;top:17mm;font:600 8pt/1.4 var(--label);letter-spacing:.18em;text-transform:uppercase;max-width:45%}
+.cover .tl{inset-inline-start:25mm}.cover .tr{inset-inline-end:25mm;text-align:end}
+.cover .foot{position:absolute;left:0;right:0;bottom:0;padding:7mm 25mm 25mm}
+.cover .t{font:400 41pt/1.04 var(--title);letter-spacing:-.012em;overflow-wrap:anywhere;text-wrap:balance}
+.cover .tl,.cover .tr,.cover .sub,.cover .q,.cover .b,.toc a span{overflow-wrap:anywhere}
+.cover .sub{font:400 17pt/1.25 var(--title);margin-top:4mm;max-width:150mm}
+.cover .row{display:flex;justify-content:space-between;align-items:flex-end;gap:8mm;margin-top:7mm;min-height:18mm}
+.cover .q{max-width:118mm;font:italic 400 13pt/1.42 var(--title);align-self:flex-start}
+.cover .b{font:600 7pt/1.7 var(--label);letter-spacing:.16em;text-transform:uppercase;text-align:end;min-width:34mm;max-width:48mm}
+.toc{break-after:page;padding-top:10mm}
+.toc .h{font:400 27pt/1.1 var(--title);margin:0 0 9mm}
+.toc a{display:flex;color:var(--ink);text-decoration:none;border-top:.5pt solid var(--rule);padding:2.3mm 0;font-size:11pt;break-inside:avoid}
+.toc a b{font:600 8pt/2 var(--label);letter-spacing:.1em;color:var(--accent);width:15mm;flex:none}
+.toc a.s{border:0;padding:.35mm 0;padding-inline-start:15mm;font-size:9pt;color:var(--muted)}
+.toc a:has(+ .s),.toc a:has(+ .two){break-after:avoid}
+.toc a.s+a:not(.s){margin-top:2mm}.toc .two{columns:2;column-gap:8mm;padding-inline-start:15mm;margin-bottom:2mm}.toc .two a.s{padding:.5mm 0;font-size:8.6pt}
+.toc.tight a{padding-top:1.5mm;padding-bottom:1.5mm}.toc.tight .two a.s{padding:.3mm 0;font-size:8.2pt;line-height:1.4}
+.toc.tight .h{margin-bottom:5mm}
+.toc .meta{font:500 8pt/1.5 var(--label);color:var(--muted);margin-top:9mm}
+.toc.all a{gap:4mm;align-items:baseline}.toc.all a b{width:11mm}
+.toc a i{margin-inline-start:auto;padding-inline-start:4mm;font-style:normal;color:var(--muted);min-width:11mm;text-align:end;flex:none;font-variant-numeric:tabular-nums lining-nums}
+.toc.all small{display:block;font-size:9pt;color:var(--muted)}
+.toc.all.tight{padding-top:4mm}.toc.all.tight a{padding:.75mm 0;font-size:9.6pt;line-height:1.4}.toc.all.tight a b{line-height:1.2}
+.toc.letters{display:grid;grid-template-columns:repeat(4,1fr);column-gap:7mm;align-content:start}
+.toc.letters .h{grid-column:1/-1}.toc.letters a{font:400 19pt/1.2 var(--title);padding:3.4mm 0}
+h2{font:400 23pt/1.15 var(--title);letter-spacing:-.005em;margin:15mm 0 5mm;padding-top:3.2mm;border-top:1.6pt solid var(--ink)}
+h2,h3,h4{break-after:avoid;break-inside:avoid;overflow-wrap:break-word}
+h2 .n{display:block;font:600 8pt/1.4 var(--label);letter-spacing:.18em;color:var(--accent);margin-bottom:2mm}
+h3{font:600 12.4pt/1.35 var(--label);margin:8.5mm 0 2.4mm}
+h3 .n{color:var(--accent);margin-inline-end:2.2mm}
+h3 .tag{font:500 7.6pt/1.4 var(--label);color:var(--muted);letter-spacing:.05em;margin-inline-start:2mm;white-space:nowrap}
+h4{font:600 10.4pt/1.4 var(--label);margin:5.5mm 0 1.4mm}
+.fresh{break-before:page;margin-top:0}
+.text>h2:first-child{margin-top:0;break-before:auto}
+h3.ans{break-before:page;margin-top:0;font:400 17pt/1.2 var(--title)}
+p{margin:0 0 2.9mm;orphans:3;widows:3;overflow-wrap:break-word}
+a{color:var(--blue);text-decoration:none}
+ul,ol{margin:0 0 3.2mm;padding-inline-start:5.6mm}li{margin:0 0 1.25mm;padding-inline-start:.8mm}li>ul,li>ol{margin:1.1mm 0 1mm}
+ul>li::marker{color:var(--accent)}ol>li::marker{font:600 9pt/1 var(--label);color:var(--accent)}
+p:has(+ ul.opt){break-after:avoid;break-inside:avoid}
+ul.opt{list-style:none;padding-inline-start:1mm;break-inside:avoid}ul.opt>li{padding-inline-start:5mm;text-indent:-5mm}
+ul.opt>li>*{text-indent:0}ul.opt>li>p:first-child{text-indent:-5mm;margin:0}
+table{border-collapse:collapse;width:100%;margin:4mm 0 6mm;font:400 8.9pt/1.45 var(--label);font-variant-numeric:tabular-nums lining-nums;border-top:1.2pt solid var(--ink);border-bottom:1.2pt solid var(--ink)}
+thead{display:table-header-group}tr{break-inside:avoid}
+th{font-weight:600;font-size:7.8pt;letter-spacing:.05em;text-align:start;padding:2.1mm 0 1.9mm;padding-inline-end:2.6mm;border-bottom:.6pt solid var(--ink);vertical-align:bottom}
+td{padding:1.9mm 0;padding-inline-end:2.6mm;border-bottom:.4pt solid var(--rule);vertical-align:top}tr:last-child td{border-bottom:0}td strong{font-weight:600}
+th:last-child,td:last-child{padding-inline-end:0}
+.box{margin:5mm 0;padding:4mm 5.5mm 1.6mm;background:var(--tint-accent);border-inline-start:2.2pt solid var(--accent);break-inside:avoid;font-size:10.4pt}
+.box .lab,.keep .lab{display:block;font:600 7.4pt/1.4 var(--label);letter-spacing:.17em;text-transform:uppercase;color:var(--accent);margin-bottom:1.6mm}
+.box.blue{background:var(--tint-blue);border-color:var(--blue)}.box.blue .lab{color:var(--blue)}
+.keep{margin:7mm 0;padding:6mm 0;border-top:.6pt solid var(--accent);border-bottom:.6pt solid var(--accent);font:400 15pt/1.42 var(--title);break-inside:avoid}
+code{font:400 .84em var(--code);background:var(--sand);padding:.25mm 1.1mm;border-radius:1mm;overflow-wrap:anywhere;direction:ltr;unicode-bidi:isolate}
+pre{background:var(--ink);color:var(--paper);padding:4.5mm 5mm;font-size:9pt;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;break-inside:avoid;direction:ltr;text-align:left;margin:4mm 0 5mm}
+pre code{background:none;color:inherit;padding:0;font-size:8.4pt}
+figure{margin:6mm 0 7mm;break-inside:avoid;border-top:.6pt solid var(--rule);border-bottom:.6pt solid var(--rule);padding:5mm 0 3mm;font:500 14px/1.3 var(--label);fill:var(--ink)}
+figure svg{width:100%;height:auto;max-height:200mm;display:block;direction:ltr}
+figure svg text{font-family:var(--label);letter-spacing:0}figure svg text,figure svg tspan[x]{unicode-bidi:plaintext}
+figcaption{font:500 8pt/1.45 var(--label);color:var(--muted);margin-top:3mm}figcaption b{color:var(--accent);font-weight:600;letter-spacing:.06em;margin-inline-end:2mm}
+img{max-width:100%;max-height:200mm}figure img{display:block;margin:0 auto 2mm}
+.cover .t,.cover .q,.cover .sub,.toc .h,.toc.letters a,h2,h3,h4,.keep{font-variant-numeric:lining-nums!important}
+hr{border:0;border-top:.5pt solid var(--rule);margin:7mm 0}
+.pagebreak{break-after:page;height:0}
+.gloss h2{margin:9mm 0 2.5mm;padding-top:2.4mm}
+.gloss table{table-layout:fixed;margin:0 0 5mm;font-size:8.6pt;line-height:1.42}
+.gloss th,.gloss td{padding-top:1.25mm;padding-bottom:1.25mm;overflow-wrap:break-word}
+.gloss th:nth-child(1){width:29%}.gloss th:nth-child(3){width:14%}
+.gloss td:nth-child(1){font-weight:600}.gloss td:nth-child(3){color:var(--muted)}.gloss td:nth-child(3) a{color:inherit}.gloss td em{color:var(--blue);font-style:normal;font-weight:500}
+/* in print the page colour comes from @page; a colour on body would cover it and leave a pale strip under each cover */
+@media screen{html{background:var(--sand)}body{background:var(--paper);max-width:210mm;margin:0 auto}.toc,.text{padding:16mm 25mm}.cover{width:100%}
+ figure svg{max-height:none}}
+@media screen and (max-width:700px){.cover{height:auto;min-height:150vw;display:flex;flex-direction:column;justify-content:flex-end}.cover .t{font-size:9vw!important}.cover .row{display:block}.cover .foot{position:relative;margin-top:32mm;padding:6mm}
+ .cover .tl{inset-inline-start:6mm}.cover .tr{inset-inline-end:6mm}.toc,.text{padding:8mm 6mm}.toc .two{columns:1}table,pre{display:block;overflow-x:auto}}
+</style></head><body><section style="page:front"><div class="cover" style="page:frontc;background:#1d2a3a;color:#e2b27a"><svg viewBox="0 0 794 640" fill="none" stroke="#e2b27a" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><polyline stroke-width="1.1" opacity="0.9" points="438.6,351.5 444.9,355.6 450.9,360.3 456.6,365.5 461.8,371.3 466.7,377.6 471.1,384.4 475.0,391.7 478.4,399.4 481.3,407.5 483.6,416.0 485.3,424.8 486.4,433.9 486.8,443.2 486.5,452.8 485.6,462.5 483.9,472.4 481.5,482.4 478.4,492.4 474.6,502.4 470.0,512.4 464.7,522.2 458.7,531.9 451.8,541.5 444.3,550.8 436.0,559.8 427.0,568.4 417.4,576.7 407.0,584.6 395.9,592.0 384.3,598.9 371.9,605.2 359.0,611.0 345.6,616.0 331.6,620.5"/><polyline stroke-width="1.1" opacity="0.9" points="437.5,355.1 443.4,359.7 448.9,364.9 454.1,370.6 458.9,376.8 463.1,383.6 467.0,390.7 470.2,398.3 473.0,406.3 475.1,414.6 476.7,423.2 477.6,432.1 477.8,441.3 477.4,450.7 476.3,460.2 474.5,469.8 472.0,479.5 468.8,489.2 464.9,498.9 460.2,508.6 454.7,518.1 448.6,527.4 441.7,536.6 434.1,545.5 425.8,554.1 416.7,562.3 407.0,570.2 396.7,577.6 385.6,584.5 374.0,590.9 361.7,596.8 348.9,602.0 335.6,606.6 321.7,610.5 307.4,613.7"/><polyline stroke-width="1.1" opacity="0.9" points="436.0,358.6 441.5,363.7 446.6,369.3 451.2,375.5 455.4,382.1 459.1,389.2 462.3,396.6 464.9,404.5 466.9,412.6 468.3,421.1 469.1,429.8 469.2,438.8 468.7,448.0 467.5,457.2 465.6,466.6 462.9,476.1 459.6,485.5 455.5,494.9 450.7,504.2 445.2,513.4 439.0,522.4 432.0,531.2 424.4,539.7 416.0,547.9 407.0,555.8 397.3,563.2 386.9,570.2 375.9,576.7 364.4,582.6 352.2,588.0 339.5,592.7 326.3,596.8 312.6,600.2 298.4,602.9 283.9,604.8"/><polyline stroke-width="1.1" opacity="0.9" points="434.2,361.9 439.2,367.5 443.8,373.6 447.9,380.1 451.5,387.0 454.6,394.4 457.1,402.1 459.0,410.1 460.3,418.4 461.0,427.0 461.0,435.8 460.3,444.7 459.0,453.8 457.0,462.9 454.3,472.1 450.8,481.3 446.7,490.4 441.8,499.4 436.2,508.3 429.9,517.0 422.9,525.4 415.2,533.5 406.9,541.4 397.8,548.8 388.1,555.8 377.8,562.4 366.9,568.4 355.4,573.9 343.3,578.8 330.8,583.1 317.7,586.8 304.2,589.7 290.2,591.9 275.9,593.3 261.2,594.0"/><polyline stroke-width="1.1" opacity="0.9" points="432.2,365.1 436.7,371.1 440.7,377.5 444.2,384.4 447.2,391.6 449.6,399.2 451.4,407.1 452.7,415.3 453.2,423.7 453.1,432.3 452.4,441.0 451.0,449.9 448.9,458.8 446.1,467.7 442.5,476.6 438.3,485.4 433.4,494.2 427.7,502.7 421.4,511.1 414.4,519.2 406.7,526.9 398.3,534.4 389.3,541.5 379.6,548.1 369.4,554.2 358.5,559.9 347.1,564.9 335.2,569.4 322.7,573.3 309.8,576.4 296.5,578.9 282.7,580.7 268.7,581.6 254.3,581.8 239.6,581.2"/><polyline stroke-width="1.1" opacity="0.9" points="429.9,368.0 433.8,374.4 437.3,381.2 440.2,388.3 442.5,395.8 444.3,403.6 445.4,411.6 445.9,419.8 445.7,428.2 444.9,436.8 443.4,445.4 441.2,454.1 438.3,462.8 434.7,471.5 430.5,480.1 425.5,488.5 419.8,496.7 413.4,504.8 406.4,512.5 398.7,520.0 390.3,527.1 381.4,533.8 371.8,540.0 361.6,545.8 350.8,551.0 339.5,555.7 327.7,559.7 315.4,563.2 302.7,565.9 289.5,567.9 276.0,569.2 262.2,569.8 248.1,569.5 233.7,568.4 219.2,566.5"/><polyline stroke-width="1.1" opacity="0.9" points="427.3,370.8 430.7,377.5 433.5,384.5 435.8,391.9 437.5,399.5 438.5,407.4 439.0,415.5 438.7,423.8 437.8,432.2 436.3,440.6 434.0,449.1 431.1,457.6 427.5,466.0 423.1,474.3 418.1,482.4 412.4,490.4 406.1,498.1 399.0,505.6 391.3,512.7 383.0,519.5 374.1,525.8 364.5,531.7 354.4,537.1 343.8,541.9 332.6,546.2 320.9,549.8 308.8,552.9 296.3,555.2 283.3,556.8 270.1,557.7 256.5,557.8 242.7,557.2 228.6,555.7 214.4,553.3 200.1,550.2"/><polyline stroke-width="1.1" opacity="0.9" points="424.5,373.3 427.3,380.3 429.5,387.5 431.1,395.1 432.1,402.8 432.5,410.8 432.2,418.9 431.3,427.1 429.7,435.4 427.4,443.6 424.4,451.9 420.7,460.1 416.4,468.1 411.3,476.0 405.6,483.7 399.3,491.2 392.2,498.3 384.6,505.1 376.3,511.6 367.4,517.6 358.0,523.1 348.0,528.1 337.4,532.6 326.4,536.5 314.9,539.8 302.9,542.4 290.6,544.4 277.9,545.6 264.9,546.1 251.6,545.8 238.1,544.8 224.3,542.9 210.5,540.2 196.5,536.6 182.5,532.2"/><polyline stroke-width="1.1" opacity="0.9" points="421.5,375.6 423.7,382.8 425.3,390.2 426.2,397.8 426.5,405.7 426.2,413.6 425.2,421.7 423.6,429.8 421.2,437.8 418.2,445.9 414.5,453.9 410.2,461.7 405.1,469.3 399.4,476.8 393.1,483.9 386.1,490.8 378.5,497.3 370.2,503.4 361.4,509.1 352.1,514.3 342.2,519.0 331.7,523.1 320.9,526.7 309.5,529.6 297.8,531.9 285.6,533.4 273.2,534.3 260.4,534.4 247.4,533.8 234.2,532.4 220.8,530.1 207.3,527.1 193.8,523.2 180.2,518.4 166.6,512.8"/><polyline stroke-width="1.1" opacity="0.9" points="418.3,377.6 419.8,384.9 420.8,392.5 421.1,400.2 420.7,408.0 419.7,415.9 418.0,423.8 415.6,431.7 412.6,439.6 408.9,447.3 404.5,455.0 399.5,462.4 393.8,469.6 387.5,476.5 380.5,483.1 373.0,489.3 364.8,495.1 356.1,500.5 346.8,505.4 337.0,509.7 326.8,513.5 316.0,516.7 304.9,519.3 293.3,521.2 281.4,522.5 269.2,523.0 256.7,522.8 244.0,521.8 231.1,520.0 218.1,517.4 204.9,514.0 191.7,509.8 178.6,504.7 165.4,498.8 152.4,492.1"/><polyline stroke-width="1.1" opacity="0.9" points="414.9,379.3 415.8,386.7 416.1,394.3 415.7,402.0 414.7,409.8 413.0,417.6 410.6,425.3 407.6,433.0 403.9,440.6 399.5,448.0 394.5,455.2 388.8,462.1 382.5,468.8 375.6,475.1 368.1,481.1 360.1,486.6 351.4,491.7 342.3,496.3 332.6,500.4 322.5,503.8 311.9,506.7 300.9,509.0 289.6,510.6 277.9,511.5 266.0,511.7 253.7,511.2 241.3,509.9 228.7,507.8 216.0,504.9 203.3,501.2 190.5,496.6 177.7,491.3 165.0,485.1 152.5,478.0 140.1,470.2"/><polyline stroke-width="1.1" opacity="0.9" points="411.4,380.7 411.7,388.2 411.3,395.8 410.2,403.4 408.5,411.1 406.2,418.7 403.1,426.2 399.4,433.6 395.1,440.8 390.1,447.8 384.5,454.5 378.2,460.9 371.4,467.0 363.9,472.7 355.9,478.0 347.4,482.8 338.4,487.2 328.9,490.9 318.9,494.1 308.5,496.7 297.7,498.7 286.6,500.0 275.1,500.6 263.4,500.5 251.5,499.6 239.4,498.0 227.1,495.6 214.8,492.5 202.4,488.5 190.0,483.7 177.6,478.0 165.4,471.6 153.3,464.3 141.4,456.2 129.7,447.3"/><polyline stroke-width="1.1" opacity="0.9" points="407.8,381.8 407.4,389.3 406.4,396.8 404.7,404.3 402.3,411.8 399.3,419.2 395.6,426.4 391.3,433.4 386.3,440.2 380.7,446.8 374.5,453.0 367.7,458.9 360.4,464.3 352.5,469.4 344.1,473.9 335.2,478.0 325.8,481.5 316.0,484.4 305.7,486.7 295.2,488.4 284.2,489.4 273.0,489.8 261.6,489.4 249.9,488.2 238.1,486.3 226.2,483.7 214.2,480.2 202.2,476.0 190.2,470.9 178.2,465.1 166.4,458.4 154.8,450.9 143.4,442.6 132.2,433.5 121.4,423.6"/><polyline stroke-width="1.1" opacity="0.9" points="404.2,382.6 403.1,390.0 401.4,397.4 399.0,404.8 396.0,412.0 392.4,419.1 388.1,425.9 383.1,432.6 377.6,438.9 371.5,444.9 364.8,450.6 357.5,455.8 349.7,460.7 341.4,465.0 332.6,468.8 323.4,472.1 313.7,474.7 303.7,476.8 293.3,478.2 282.6,479.0 271.7,479.0 260.5,478.4 249.1,477.0 237.6,474.9 226.0,471.9 214.3,468.3 202.7,463.8 191.1,458.5 179.5,452.4 168.2,445.5 157.0,437.9 146.0,429.4 135.4,420.1 125.1,410.1 115.2,399.2"/><polyline stroke-width="1.1" opacity="0.9" points="400.4,383.1 398.7,390.4 396.4,397.6 393.4,404.7 389.7,411.6 385.5,418.4 380.6,424.8 375.1,431.0 369.1,436.8 362.4,442.3 355.2,447.4 347.5,452.0 339.4,456.1 330.7,459.7 321.6,462.7 312.1,465.1 302.3,467.0 292.1,468.1 281.6,468.7 270.9,468.5 260.0,467.6 248.9,466.0 237.7,463.6 226.4,460.4 215.1,456.5 203.8,451.8 192.6,446.4 181.5,440.1 170.6,433.0 159.8,425.2 149.4,416.6 139.2,407.2 129.4,397.0 120.0,386.1 111.1,374.4"/><polyline stroke-width="1.1" opacity="0.9" points="396.6,383.2 394.3,390.3 391.4,397.3 387.8,404.1 383.5,410.7 378.7,417.1 373.3,423.1 367.3,428.8 360.7,434.0 353.6,438.9 346.0,443.3 338.0,447.2 329.5,450.6 320.5,453.4 311.2,455.7 301.6,457.3 291.6,458.2 281.3,458.5 270.9,458.1 260.2,457.0 249.4,455.2 238.5,452.6 227.6,449.2 216.6,445.1 205.7,440.2 194.8,434.6 184.1,428.1 173.6,420.9 163.3,413.0 153.3,404.2 143.6,394.7 134.3,384.4 125.5,373.5 117.0,361.8 109.2,349.4"/><polyline stroke-width="1.1" opacity="0.9" points="392.9,383.0 389.9,389.9 386.4,396.6 382.2,403.1 377.4,409.3 372.1,415.2 366.1,420.7 359.7,425.8 352.7,430.5 345.2,434.8 337.2,438.5 328.9,441.7 320.1,444.3 310.9,446.3 301.5,447.7 291.7,448.5 281.7,448.6 271.5,448.0 261.1,446.7 250.5,444.6 239.9,441.9 229.3,438.3 218.7,434.0 208.1,429.0 197.7,423.2 187.4,416.6 177.3,409.3 167.4,401.2 157.9,392.3 148.6,382.7 139.8,372.4 131.5,361.4 123.6,349.7 116.2,337.3 109.4,324.3"/><polyline stroke-width="1.1" opacity="0.9" points="389.1,382.5 385.6,389.1 381.5,395.5 376.8,401.6 371.5,407.3 365.6,412.7 359.2,417.7 352.3,422.2 344.9,426.3 337.1,429.9 328.9,432.9 320.3,435.3 311.3,437.2 302.0,438.4 292.4,439.0 282.6,438.9 272.7,438.1 262.5,436.6 252.3,434.4 242.0,431.5 231.7,427.8 221.4,423.3 211.2,418.1 201.1,412.2 191.2,405.5 181.5,398.0 172.1,389.8 162.9,380.9 154.2,371.3 145.9,360.9 138.0,349.9 130.6,338.2 123.8,325.8 117.5,312.8 111.9,299.3"/><polyline stroke-width="1.1" opacity="0.9" points="385.5,381.6 381.4,387.9 376.7,393.9 371.5,399.6 365.7,404.8 359.4,409.7 352.6,414.1 345.3,418.0 337.6,421.4 329.5,424.3 321.0,426.6 312.2,428.3 303.1,429.4 293.8,429.8 284.2,429.5 274.5,428.6 264.6,426.9 254.6,424.5 244.6,421.4 234.6,417.6 224.6,413.0 214.8,407.7 205.1,401.7 195.5,394.8 186.2,387.3 177.2,379.0 168.6,370.0 160.3,360.4 152.4,350.0 145.0,338.9 138.1,327.3 131.8,314.9 126.0,302.0 121.0,288.6 116.5,274.6"/><polyline stroke-width="1.1" opacity="0.9" points="381.9,380.5 377.3,386.4 372.1,391.9 366.4,397.1 360.2,401.9 353.4,406.1 346.3,410.0 338.7,413.2 330.7,416.0 322.4,418.1 313.8,419.7 304.9,420.6 295.7,420.8 286.3,420.4 276.8,419.3 267.2,417.5 257.5,415.0 247.8,411.8 238.1,407.9 228.4,403.2 218.9,397.7 209.6,391.6 200.4,384.7 191.5,377.1 182.9,368.8 174.7,359.7 166.8,350.0 159.4,339.7 152.5,328.6 146.1,317.0 140.2,304.7 135.0,291.9 130.4,278.6 126.5,264.7 123.3,250.4"/><polyline stroke-width="1.1" opacity="0.9" points="378.4,379.0 373.3,384.5 367.7,389.6 361.5,394.2 354.9,398.4 347.8,402.1 340.4,405.3 332.5,407.9 324.4,409.9 315.9,411.3 307.2,412.1 298.2,412.2 289.0,411.7 279.8,410.5 270.4,408.6 260.9,405.9 251.5,402.6 242.1,398.5 232.8,393.7 223.6,388.2 214.6,382.0 205.8,375.0 197.3,367.4 189.1,359.0 181.2,350.0 173.8,340.3 166.8,329.9 160.3,318.9 154.4,307.4 149.0,295.2 144.3,282.5 140.2,269.3 136.8,255.6 134.1,241.4 132.2,226.9"/><polyline stroke-width="1.1" opacity="0.9" points="375.1,377.2 369.5,382.2 363.4,386.8 356.9,390.9 350.0,394.5 342.6,397.6 334.9,400.1 326.9,402.0 318.6,403.3 310.0,404.0 301.2,404.0 292.3,403.3 283.2,402.0 274.1,400.0 264.9,397.3 255.7,393.8 246.6,389.7 237.6,384.8 228.7,379.2 220.0,372.9 211.6,365.9 203.5,358.2 195.6,349.9 188.2,340.8 181.2,331.1 174.6,320.8 168.6,309.9 163.1,298.4 158.2,286.3 153.9,273.8 150.2,260.7 147.3,247.2 145.1,233.2 143.7,218.9 143.0,204.2"/><polyline stroke-width="1.1" opacity="0.9" points="371.9,375.2 365.9,379.7 359.5,383.7 352.6,387.2 345.4,390.2 337.8,392.6 329.9,394.4 321.7,395.7 313.3,396.2 304.7,396.1 296.0,395.4 287.1,394.0 278.2,391.9 269.3,389.1 260.4,385.5 251.6,381.3 242.8,376.4 234.3,370.7 225.9,364.4 217.8,357.4 210.1,349.7 202.6,341.3 195.5,332.3 188.9,322.6 182.8,312.4 177.1,301.5 172.1,290.1 167.6,278.2 163.7,265.7 160.6,252.8 158.1,239.5 156.3,225.7 155.4,211.7 155.2,197.3 155.8,182.6"/><polyline stroke-width="1.1" opacity="0.9" points="369.0,372.9 362.6,376.8 355.8,380.3 348.7,383.2 341.2,385.5 333.4,387.3 325.4,388.4 317.2,388.9 308.8,388.7 300.2,387.9 291.6,386.4 282.9,384.2 274.2,381.3 265.5,377.7 256.9,373.5 248.5,368.5 240.3,362.8 232.2,356.4 224.5,349.4 217.0,341.7 209.9,333.3 203.2,324.4 197.0,314.8 191.2,304.6 186.0,293.8 181.3,282.5 177.3,270.7 173.8,258.4 171.1,245.7 169.1,232.5 167.8,219.0 167.2,205.2 167.5,191.1 168.6,176.7 170.5,162.2"/><polyline stroke-width="1.1" opacity="0.9" points="366.2,370.3 359.5,373.7 352.5,376.5 345.1,378.8 337.5,380.5 329.6,381.5 321.5,382.0 313.2,381.7 304.8,380.8 296.4,379.3 287.9,377.0 279.4,374.1 271.0,370.5 262.7,366.1 254.6,361.1 246.6,355.4 238.9,349.1 231.4,342.0 224.3,334.3 217.5,326.0 211.2,317.1 205.3,307.5 199.9,297.4 195.1,286.8 190.8,275.6 187.2,263.9 184.1,251.8 181.8,239.3 180.2,226.3 179.3,213.1 179.2,199.5 179.8,185.7 181.3,171.6 183.7,157.4 186.8,143.1"/><polyline stroke-width="1.1" opacity="0.9" points="363.7,367.5 356.7,370.3 349.5,372.5 341.9,374.1 334.2,375.1 326.2,375.5 318.1,375.2 309.9,374.3 301.6,372.7 293.4,370.4 285.1,367.4 276.9,363.7 268.9,359.4 261.0,354.3 253.3,348.6 245.8,342.3 238.7,335.2 231.9,327.6 225.4,319.3 219.4,310.4 213.9,301.0 208.9,291.0 204.4,280.4 200.5,269.4 197.2,257.9 194.6,245.9 192.6,233.6 191.4,220.9 190.9,207.9 191.2,194.6 192.2,181.1 194.1,167.3 196.8,153.5 200.4,139.5 204.8,125.5"/><polyline stroke-width="1.1" opacity="0.9" points="361.4,364.5 354.2,366.7 346.8,368.3 339.2,369.2 331.3,369.5 323.4,369.2 315.3,368.2 307.2,366.6 299.2,364.2 291.1,361.2 283.1,357.5 275.3,353.2 267.7,348.1 260.2,342.4 253.1,336.1 246.2,329.1 239.7,321.5 233.6,313.2 227.9,304.4 222.7,295.1 218.0,285.2 213.9,274.7 210.3,263.9 207.4,252.5 205.1,240.8 203.6,228.6 202.7,216.2 202.6,203.4 203.2,190.4 204.6,177.2 206.9,163.8 209.9,150.3 213.8,136.8 218.6,123.2 224.2,109.6"/><polyline stroke-width="1.1" opacity="0.9" points="359.4,361.3 352.1,362.8 344.5,363.8 336.8,364.1 329.0,363.7 321.1,362.7 313.2,361.0 305.3,358.6 297.4,355.6 289.7,351.9 282.0,347.5 274.6,342.5 267.4,336.8 260.5,330.5 253.9,323.5 247.7,316.0 241.9,307.8 236.5,299.1 231.6,289.8 227.3,280.0 223.5,269.8 220.3,259.0 217.7,247.9 215.8,236.3 214.5,224.4 214.0,212.2 214.2,199.7 215.2,187.0 217.0,174.1 219.6,161.1 223.0,147.9 227.2,134.7 232.3,121.6 238.2,108.4 244.9,95.4"/><polyline stroke-width="1.1" opacity="0.9" points="357.7,357.9 350.3,358.8 342.7,359.1 335.0,358.7 327.2,357.7 319.4,356.0 311.7,353.6 304.0,350.6 296.4,346.9 289.0,342.5 281.8,337.5 274.9,331.8 268.2,325.5 261.9,318.6 255.9,311.1 250.4,303.1 245.3,294.4 240.7,285.3 236.6,275.6 233.2,265.5 230.3,254.9 228.0,243.9 226.4,232.6 225.5,220.9 225.3,209.0 225.8,196.7 227.1,184.3 229.2,171.7 232.1,159.0 235.8,146.3 240.4,133.5 245.7,120.7 251.9,108.0 259.0,95.5 266.8,83.1"/><polyline stroke-width="1.1" opacity="0.9" points="356.3,354.4 348.8,354.7 341.2,354.3 333.6,353.2 325.9,351.5 318.3,349.2 310.8,346.1 303.4,342.4 296.2,338.1 289.2,333.1 282.5,327.5 276.1,321.2 270.0,314.4 264.3,306.9 259.0,298.9 254.2,290.4 249.8,281.4 246.1,271.9 242.9,261.9 240.3,251.5 238.3,240.7 237.0,229.6 236.4,218.1 236.5,206.4 237.4,194.5 239.0,182.4 241.4,170.1 244.5,157.8 248.5,145.4 253.3,133.0 259.0,120.6 265.4,108.4 272.7,96.3 280.8,84.4 289.7,72.7"/><polyline stroke-width="1.1" opacity="0.9" points="355.2,350.8 347.7,350.4 340.2,349.4 332.7,347.7 325.2,345.3 317.8,342.3 310.6,338.6 303.6,334.3 296.8,329.3 290.2,323.7 284.0,317.5 278.1,310.7 272.7,303.4 267.6,295.5 263.1,287.1 259.0,278.2 255.5,268.8 252.6,259.0 250.3,248.7 248.6,238.2 247.6,227.2 247.2,216.0 247.6,204.6 248.8,192.9 250.7,181.1 253.3,169.2 256.8,157.2 261.0,145.2 266.1,133.2 271.9,121.2 278.6,109.4 286.1,97.8 294.4,86.4 303.5,75.2 313.4,64.4"/><polyline stroke-width="1.1" opacity="0.9" points="354.4,347.2 347.0,346.1 339.6,344.4 332.2,342.0 325.0,339.0 317.9,335.4 311.1,331.1 304.4,326.1 298.1,320.6 292.1,314.5 286.4,307.8 281.2,300.5 276.3,292.7 272.0,284.4 268.2,275.6 264.9,266.4 262.3,256.7 260.2,246.7 258.8,236.3 258.0,225.6 258.0,214.7 258.6,203.5 260.0,192.1 262.1,180.6 265.1,169.0 268.7,157.3 273.2,145.7 278.5,134.1 284.6,122.5 291.5,111.2 299.1,100.0 307.6,89.0 316.9,78.4 326.9,68.1 337.8,58.2"/><polyline stroke-width="1.1" opacity="0.9" points="353.9,343.4 346.6,341.7 339.4,339.4 332.3,336.4 325.4,332.7 318.6,328.5 312.2,323.6 306.0,318.1 300.2,312.1 294.7,305.4 289.6,298.2 285.0,290.5 280.9,282.4 277.3,273.7 274.3,264.6 271.9,255.1 270.0,245.3 268.9,235.1 268.3,224.6 268.5,213.9 269.4,203.0 271.0,191.9 273.4,180.7 276.6,169.4 280.5,158.1 285.2,146.8 290.6,135.6 296.9,124.5 304.0,113.6 311.8,102.8 320.4,92.4 329.8,82.2 340.0,72.4 350.9,63.0 362.6,54.1"/><polyline stroke-width="1.1" opacity="0.9" points="353.8,339.6 346.7,337.3 339.7,334.4 332.9,330.8 326.3,326.5 319.9,321.7 313.9,316.3 308.2,310.3 303.0,303.7 298.1,296.6 293.7,289.0 289.8,281.0 286.4,272.5 283.6,263.5 281.3,254.2 279.7,244.6 278.8,234.6 278.5,224.3 278.9,213.9 280.0,203.2 281.8,192.4 284.4,181.5 287.8,170.6 291.9,159.6 296.8,148.7 302.4,137.8 308.9,127.1 316.1,116.6 324.0,106.3 332.8,96.3 342.3,86.6 352.6,77.3 363.5,68.5 375.2,60.0 387.6,52.2"/><polyline stroke-width="1.1" opacity="0.9" points="354.0,335.9 347.1,332.9 340.4,329.4 333.9,325.2 327.7,320.4 321.8,315.1 316.3,309.1 311.2,302.7 306.5,295.7 302.2,288.2 298.5,280.2 295.3,271.9 292.7,263.1 290.7,253.9 289.3,244.5 288.5,234.7 288.4,224.7 289.0,214.5 290.3,204.1 292.4,193.5 295.1,182.9 298.7,172.3 303.0,161.7 308.0,151.1 313.8,140.7 320.4,130.4 327.7,120.3 335.8,110.4 344.7,100.9 354.3,91.6 364.6,82.8 375.6,74.5 387.3,66.6 399.7,59.2 412.7,52.4"/><polyline stroke-width="1.1" opacity="0.9" points="354.5,332.1 347.9,328.6 341.5,324.5 335.4,319.8 329.7,314.5 324.3,308.6 319.3,302.2 314.8,295.3 310.7,287.9 307.1,280.1 304.1,271.9 301.7,263.3 299.8,254.3 298.6,245.0 298.0,235.4 298.1,225.6 298.9,215.7 300.4,205.5 302.6,195.3 305.5,185.0 309.2,174.7 313.7,164.4 318.9,154.2 324.8,144.1 331.5,134.2 339.0,124.5 347.2,115.1 356.1,105.9 365.7,97.2 376.1,88.9 387.1,81.0 398.8,73.6 411.2,66.8 424.2,60.5 437.7,54.9"/><polyline stroke-width="1.1" opacity="0.9" points="355.4,328.5 349.1,324.4 343.1,319.7 337.4,314.5 332.2,308.7 327.3,302.4 322.9,295.6 319.0,288.3 315.6,280.6 312.7,272.5 310.4,264.0 308.7,255.2 307.6,246.1 307.2,236.8 307.5,227.2 308.4,217.5 310.1,207.6 312.5,197.6 315.6,187.6 319.4,177.6 324.0,167.6 329.3,157.8 335.3,148.1 342.2,138.5 349.7,129.2 358.0,120.2 367.0,111.6 376.6,103.3 387.0,95.4 398.1,88.0 409.7,81.1 422.1,74.8 435.0,69.0 448.4,64.0 462.4,59.5"/><polyline stroke-width="1.1" opacity="0.9" points="356.5,324.9 350.6,320.3 345.1,315.1 339.9,309.4 335.1,303.2 330.9,296.4 327.0,289.3 323.8,281.7 321.0,273.7 318.9,265.4 317.3,256.8 316.4,247.9 316.2,238.7 316.6,229.3 317.7,219.8 319.5,210.2 322.0,200.5 325.2,190.8 329.1,181.1 333.8,171.4 339.3,161.9 345.4,152.6 352.3,143.4 359.9,134.5 368.2,125.9 377.3,117.7 387.0,109.8 397.3,102.4 408.4,95.5 420.0,89.1 432.3,83.2 445.1,78.0 458.4,73.4 472.3,69.5 486.6,66.3"/><polyline stroke-width="1.1" opacity="0.9" points="358.0,321.4 352.5,316.3 347.4,310.7 342.8,304.5 338.6,297.9 334.9,290.8 331.7,283.4 329.1,275.5 327.1,267.4 325.7,258.9 324.9,250.2 324.8,241.2 325.3,232.0 326.5,222.8 328.4,213.4 331.1,203.9 334.4,194.5 338.5,185.1 343.3,175.8 348.8,166.6 355.0,157.6 362.0,148.8 369.6,140.3 378.0,132.1 387.0,124.2 396.7,116.8 407.1,109.8 418.1,103.3 429.6,97.4 441.8,92.0 454.5,87.3 467.7,83.2 481.4,79.8 495.6,77.1 510.1,75.2"/><polyline stroke-width="1.1" opacity="0.9" points="359.8,318.1 354.8,312.5 350.2,306.4 346.1,299.9 342.5,293.0 339.4,285.6 336.9,277.9 335.0,269.9 333.7,261.6 333.0,253.0 333.0,244.2 333.7,235.3 335.0,226.2 337.0,217.1 339.7,207.9 343.2,198.7 347.3,189.6 352.2,180.6 357.8,171.7 364.1,163.0 371.1,154.6 378.8,146.5 387.1,138.6 396.2,131.2 405.9,124.2 416.2,117.6 427.1,111.6 438.6,106.1 450.7,101.2 463.2,96.9 476.3,93.2 489.8,90.3 503.8,88.1 518.1,86.7 532.8,86.0"/><polyline stroke-width="1.1" opacity="0.9" points="361.8,314.9 357.3,308.9 353.3,302.5 349.8,295.6 346.8,288.4 344.4,280.8 342.6,272.9 341.3,264.7 340.8,256.3 340.9,247.7 341.6,239.0 343.0,230.1 345.1,221.2 347.9,212.3 351.5,203.4 355.7,194.6 360.6,185.8 366.3,177.3 372.6,168.9 379.6,160.8 387.3,153.1 395.7,145.6 404.7,138.5 414.4,131.9 424.6,125.8 435.5,120.1 446.9,115.1 458.8,110.6 471.3,106.7 484.2,103.6 497.5,101.1 511.3,99.3 525.3,98.4 539.7,98.2 554.4,98.8"/><polyline stroke-width="1.1" opacity="0.9" points="364.1,312.0 360.2,305.6 356.7,298.8 353.8,291.7 351.5,284.2 349.7,276.4 348.6,268.4 348.1,260.2 348.3,251.8 349.1,243.2 350.6,234.6 352.8,225.9 355.7,217.2 359.3,208.5 363.5,199.9 368.5,191.5 374.2,183.3 380.6,175.2 387.6,167.5 395.3,160.0 403.7,152.9 412.6,146.2 422.2,140.0 432.4,134.2 443.2,129.0 454.5,124.3 466.3,120.3 478.6,116.8 491.3,114.1 504.5,112.1 518.0,110.8 531.8,110.2 545.9,110.5 560.3,111.6 574.8,113.5"/><polyline stroke-width="1.1" opacity="0.9" points="366.7,309.2 363.3,302.5 360.5,295.5 358.2,288.1 356.5,280.5 355.5,272.6 355.0,264.5 355.3,256.2 356.2,247.8 357.7,239.4 360.0,230.9 362.9,222.4 366.5,214.0 370.9,205.7 375.9,197.6 381.6,189.6 387.9,181.9 395.0,174.4 402.7,167.3 411.0,160.5 419.9,154.2 429.5,148.3 439.6,142.9 450.2,138.1 461.4,133.8 473.1,130.2 485.2,127.1 497.7,124.8 510.7,123.2 523.9,122.3 537.5,122.2 551.3,122.8 565.4,124.3 579.6,126.7 593.9,129.8"/><polyline stroke-width="1.1" opacity="0.9" points="369.5,306.7 366.7,299.7 364.5,292.5 362.9,284.9 361.9,277.2 361.5,269.2 361.8,261.1 362.7,252.9 364.3,244.6 366.6,236.4 369.6,228.1 373.3,219.9 377.6,211.9 382.7,204.0 388.4,196.3 394.7,188.8 401.8,181.7 409.4,174.9 417.7,168.4 426.6,162.4 436.0,156.9 446.0,151.9 456.6,147.4 467.6,143.5 479.1,140.2 491.1,137.6 503.4,135.6 516.1,134.4 529.1,133.9 542.4,134.2 555.9,135.2 569.7,137.1 583.5,139.8 597.5,143.4 611.5,147.8"/><polyline stroke-width="1.1" opacity="0.9" points="372.5,304.4 370.3,297.2 368.7,289.8 367.8,282.2 367.5,274.3 367.8,266.4 368.8,258.3 370.4,250.2 372.8,242.2 375.8,234.1 379.5,226.1 383.8,218.3 388.9,210.7 394.6,203.2 400.9,196.1 407.9,189.2 415.5,182.7 423.8,176.6 432.6,170.9 441.9,165.7 451.8,161.0 462.3,156.9 473.1,153.3 484.5,150.4 496.2,148.1 508.4,146.6 520.8,145.7 533.6,145.6 546.6,146.2 559.8,147.6 573.2,149.9 586.7,152.9 600.2,156.8 613.8,161.6 627.4,167.2"/><polyline stroke-width="1.1" opacity="0.9" points="375.7,302.4 374.2,295.1 373.2,287.5 372.9,279.8 373.3,272.0 374.3,264.1 376.0,256.2 378.4,248.3 381.4,240.4 385.1,232.7 389.5,225.0 394.5,217.6 400.2,210.4 406.5,203.5 413.5,196.9 421.0,190.7 429.2,184.9 437.9,179.5 447.2,174.6 457.0,170.3 467.2,166.5 478.0,163.3 489.1,160.7 500.7,158.8 512.6,157.5 524.8,157.0 537.3,157.2 550.0,158.2 562.9,160.0 575.9,162.6 589.1,166.0 602.3,170.2 615.4,175.3 628.6,181.2 641.6,187.9"/><polyline stroke-width="1.1" opacity="0.9" points="379.1,300.7 378.2,293.3 377.9,285.7 378.3,278.0 379.3,270.2 381.0,262.4 383.4,254.7 386.4,247.0 390.1,239.4 394.5,232.0 399.5,224.8 405.2,217.9 411.5,211.2 418.4,204.9 425.9,198.9 433.9,193.4 442.6,188.3 451.7,183.7 461.4,179.6 471.5,176.2 482.1,173.3 493.1,171.0 504.4,169.4 516.1,168.5 528.0,168.3 540.3,168.8 552.7,170.1 565.3,172.2 578.0,175.1 590.7,178.8 603.5,183.4 616.3,188.7 629.0,194.9 641.5,202.0 653.9,209.8"/><polyline stroke-width="1.1" opacity="0.9" points="382.6,299.3 382.3,291.8 382.7,284.2 383.8,276.6 385.5,268.9 387.8,261.3 390.9,253.8 394.6,246.4 398.9,239.2 403.9,232.2 409.5,225.5 415.8,219.1 422.6,213.0 430.1,207.3 438.1,202.0 446.6,197.2 455.6,192.8 465.1,189.1 475.1,185.9 485.5,183.3 496.3,181.3 507.4,180.0 518.9,179.4 530.6,179.5 542.5,180.4 554.6,182.0 566.9,184.4 579.2,187.5 591.6,191.5 604.0,196.3 616.4,202.0 628.6,208.4 640.7,215.7 652.6,223.8 664.3,232.7"/><polyline stroke-width="1.1" opacity="0.9" points="386.2,298.2 386.6,290.7 387.6,283.2 389.3,275.7 391.7,268.2 394.7,260.8 398.4,253.6 402.7,246.6 407.7,239.8 413.3,233.2 419.5,227.0 426.3,221.1 433.6,215.7 441.5,210.6 449.9,206.1 458.8,202.0 468.2,198.5 478.0,195.6 488.3,193.3 498.8,191.6 509.8,190.6 521.0,190.2 532.4,190.6 544.1,191.8 555.9,193.7 567.8,196.3 579.8,199.8 591.8,204.0 603.8,209.1 615.8,214.9 627.6,221.6 639.2,229.1 650.6,237.4 661.8,246.5 672.6,256.4"/><polyline stroke-width="1.1" opacity="0.9" points="389.8,297.4 390.9,290.0 392.6,282.6 395.0,275.2 398.0,268.0 401.6,260.9 405.9,254.1 410.9,247.4 416.4,241.1 422.5,235.1 429.2,229.4 436.5,224.2 444.3,219.3 452.6,215.0 461.4,211.2 470.6,207.9 480.3,205.3 490.3,203.2 500.7,201.8 511.4,201.0 522.3,201.0 533.5,201.6 544.9,203.0 556.4,205.1 568.0,208.1 579.7,211.7 591.3,216.2 602.9,221.5 614.5,227.6 625.8,234.5 637.0,242.1 648.0,250.6 658.6,259.9 668.9,269.9 678.8,280.8"/><polyline stroke-width="1.1" opacity="0.9" points="393.6,296.9 395.3,289.6 397.6,282.4 400.6,275.3 404.3,268.4 408.5,261.6 413.4,255.2 418.9,249.0 424.9,243.2 431.6,237.7 438.8,232.6 446.5,228.0 454.6,223.9 463.3,220.3 472.4,217.3 481.9,214.9 491.7,213.0 501.9,211.9 512.4,211.3 523.1,211.5 534.0,212.4 545.1,214.0 556.3,216.4 567.6,219.6 578.9,223.5 590.2,228.2 601.4,233.6 612.5,239.9 623.4,247.0 634.2,254.8 644.6,263.4 654.8,272.8 664.6,283.0 674.0,293.9 682.9,305.6"/><polyline stroke-width="1.1" opacity="0.9" points="397.4,296.8 399.7,289.7 402.6,282.7 406.2,275.9 410.5,269.3 415.3,262.9 420.7,256.9 426.7,251.2 433.3,246.0 440.4,241.1 448.0,236.7 456.0,232.8 464.5,229.4 473.5,226.6 482.8,224.3 492.4,222.7 502.4,221.8 512.7,221.5 523.1,221.9 533.8,223.0 544.6,224.8 555.5,227.4 566.4,230.8 577.4,234.9 588.3,239.8 599.2,245.4 609.9,251.9 620.4,259.1 630.7,267.0 640.7,275.8 650.4,285.3 659.7,295.6 668.5,306.5 677.0,318.2 684.8,330.6"/><polyline stroke-width="1.1" opacity="0.9" points="401.1,297.0 404.1,290.1 407.6,283.4 411.8,276.9 416.6,270.7 421.9,264.8 427.9,259.3 434.3,254.2 441.3,249.5 448.8,245.2 456.8,241.5 465.1,238.3 473.9,235.7 483.1,233.7 492.5,232.3 502.3,231.5 512.3,231.4 522.5,232.0 532.9,233.3 543.5,235.4 554.1,238.1 564.7,241.7 575.3,246.0 585.9,251.0 596.3,256.8 606.6,263.4 616.7,270.7 626.6,278.8 636.1,287.7 645.4,297.3 654.2,307.6 662.5,318.6 670.4,330.3 677.8,342.7 684.6,355.7"/><polyline stroke-width="1.1" opacity="0.9" points="404.9,297.5 408.4,290.9 412.5,284.5 417.2,278.4 422.5,272.7 428.4,267.3 434.8,262.3 441.7,257.8 449.1,253.7 456.9,250.1 465.1,247.1 473.7,244.7 482.7,242.8 492.0,241.6 501.6,241.0 511.4,241.1 521.3,241.9 531.5,243.4 541.7,245.6 552.0,248.5 562.3,252.2 572.6,256.7 582.8,261.9 592.9,267.8 602.8,274.5 612.5,282.0 621.9,290.2 631.1,299.1 639.8,308.7 648.1,319.1 656.0,330.1 663.4,341.8 670.2,354.2 676.5,367.2 682.1,380.7"/><polyline stroke-width="1.1" opacity="0.9" points="408.5,298.4 412.6,292.1 417.3,286.1 422.5,280.4 428.3,275.2 434.6,270.3 441.4,265.9 448.7,262.0 456.4,258.6 464.5,255.7 473.0,253.4 481.8,251.7 490.9,250.6 500.2,250.2 509.8,250.5 519.5,251.4 529.4,253.1 539.4,255.5 549.4,258.6 559.4,262.4 569.4,267.0 579.2,272.3 588.9,278.3 598.5,285.2 607.8,292.7 616.8,301.0 625.4,310.0 633.7,319.6 641.6,330.0 649.0,341.1 655.9,352.7 662.2,365.1 668.0,378.0 673.0,391.4 677.5,405.4"/><polyline stroke-width="1.1" opacity="0.9" points="412.1,299.5 416.7,293.6 421.9,288.1 427.6,282.9 433.8,278.1 440.6,273.9 447.7,270.0 455.3,266.8 463.3,264.0 471.6,261.9 480.2,260.3 489.1,259.4 498.3,259.2 507.7,259.6 517.2,260.7 526.8,262.5 536.5,265.0 546.2,268.2 555.9,272.1 565.6,276.8 575.1,282.3 584.4,288.4 593.6,295.3 602.5,302.9 611.1,311.2 619.3,320.3 627.2,330.0 634.6,340.3 641.5,351.4 647.9,363.0 653.8,375.3 659.0,388.1 663.6,401.4 667.5,415.3 670.7,429.6"/><polyline stroke-width="1.1" opacity="0.9" points="415.6,301.0 420.7,295.5 426.3,290.4 432.5,285.8 439.1,281.6 446.2,277.9 453.6,274.7 461.5,272.1 469.6,270.1 478.1,268.7 486.8,267.9 495.8,267.8 505.0,268.3 514.2,269.5 523.6,271.4 533.1,274.1 542.5,277.4 551.9,281.5 561.2,286.3 570.4,291.8 579.4,298.0 588.2,305.0 596.7,312.6 604.9,321.0 612.8,330.0 620.2,339.7 627.2,350.1 633.7,361.1 639.6,372.6 645.0,384.8 649.7,397.5 653.8,410.7 657.2,424.4 659.9,438.6 661.8,453.1"/><polyline stroke-width="1.1" opacity="0.9" points="418.9,302.8 424.5,297.8 430.6,293.2 437.1,289.1 444.0,285.5 451.4,282.4 459.1,279.9 467.1,278.0 475.4,276.7 484.0,276.0 492.8,276.0 501.7,276.7 510.8,278.0 519.9,280.0 529.1,282.7 538.3,286.2 547.4,290.3 556.4,295.2 565.3,300.8 574.0,307.1 582.4,314.1 590.5,321.8 598.4,330.1 605.8,339.2 612.8,348.9 619.4,359.2 625.4,370.1 630.9,381.6 635.8,393.7 640.1,406.2 643.8,419.3 646.7,432.8 648.9,446.8 650.3,461.1 651.0,475.8"/><polyline stroke-width="1.1" opacity="0.9" points="422.1,304.8 428.1,300.3 434.5,296.3 441.4,292.8 448.6,289.8 456.2,287.4 464.1,285.6 472.3,284.3 480.7,283.8 489.3,283.9 498.0,284.6 506.9,286.0 515.8,288.1 524.7,290.9 533.6,294.5 542.4,298.7 551.2,303.6 559.7,309.3 568.1,315.6 576.2,322.6 583.9,330.3 591.4,338.7 598.5,347.7 605.1,357.4 611.2,367.6 616.9,378.5 621.9,389.9 626.4,401.8 630.3,414.3 633.4,427.2 635.9,440.5 637.7,454.3 638.6,468.3 638.8,482.7 638.2,497.4"/><polyline stroke-width="1.1" opacity="0.9" points="425.0,307.1 431.4,303.2 438.2,299.7 445.3,296.8 452.8,294.5 460.6,292.7 468.6,291.6 476.8,291.1 485.2,291.3 493.8,292.1 502.4,293.6 511.1,295.8 519.8,298.7 528.5,302.3 537.1,306.5 545.5,311.5 553.7,317.2 561.8,323.6 569.5,330.6 577.0,338.3 584.1,346.7 590.8,355.6 597.0,365.2 602.8,375.4 608.0,386.2 612.7,397.5 616.7,409.3 620.2,421.6 622.9,434.3 624.9,447.5 626.2,461.0 626.8,474.8 626.5,488.9 625.4,503.3 623.5,517.8"/><polyline stroke-width="1.1" opacity="0.9" points="427.8,309.7 434.5,306.3 441.5,303.5 448.9,301.2 456.5,299.5 464.4,298.5 472.5,298.0 480.8,298.3 489.2,299.2 497.6,300.7 506.1,303.0 514.6,305.9 523.0,309.5 531.3,313.9 539.4,318.9 547.4,324.6 555.1,330.9 562.6,338.0 569.7,345.7 576.5,354.0 582.8,362.9 588.7,372.5 594.1,382.6 598.9,393.2 603.2,404.4 606.8,416.1 609.9,428.2 612.2,440.7 613.8,453.7 614.7,466.9 614.8,480.5 614.2,494.3 612.7,508.4 610.3,522.6 607.2,536.9"/><polyline stroke-width="1.1" opacity="0.9" points="430.3,312.5 437.3,309.7 444.5,307.5 452.1,305.9 459.8,304.9 467.8,304.5 475.9,304.8 484.1,305.7 492.4,307.3 500.6,309.6 508.9,312.6 517.1,316.3 525.1,320.6 533.0,325.7 540.7,331.4 548.2,337.7 555.3,344.8 562.1,352.4 568.6,360.7 574.6,369.6 580.1,379.0 585.1,389.0 589.6,399.6 593.5,410.6 596.8,422.1 599.4,434.1 601.4,446.4 602.6,459.1 603.1,472.1 602.8,485.4 601.8,498.9 599.9,512.7 597.2,526.5 593.6,540.5 589.2,554.5"/><polyline stroke-width="1.1" opacity="0.9" points="432.6,315.5 439.8,313.3 447.2,311.7 454.8,310.8 462.7,310.5 470.6,310.8 478.7,311.8 486.8,313.4 494.8,315.8 502.9,318.8 510.9,322.5 518.7,326.8 526.3,331.9 533.8,337.6 540.9,343.9 547.8,350.9 554.3,358.5 560.4,366.8 566.1,375.6 571.3,384.9 576.0,394.8 580.1,405.3 583.7,416.1 586.6,427.5 588.9,439.2 590.4,451.4 591.3,463.8 591.4,476.6 590.8,489.6 589.4,502.8 587.1,516.2 584.1,529.7 580.2,543.2 575.4,556.8 569.8,570.4"/><polyline stroke-width="1.1" opacity="0.9" points="434.6,318.7 441.9,317.2 449.5,316.2 457.2,315.9 465.0,316.3 472.9,317.3 480.8,319.0 488.7,321.4 496.6,324.4 504.3,328.1 512.0,332.5 519.4,337.5 526.6,343.2 533.5,349.5 540.1,356.5 546.3,364.0 552.1,372.2 557.5,380.9 562.4,390.2 566.7,400.0 570.5,410.2 573.7,421.0 576.3,432.1 578.2,443.7 579.5,455.6 580.0,467.8 579.8,480.3 578.8,493.0 577.0,505.9 574.4,518.9 571.0,532.1 566.8,545.3 561.7,558.4 555.8,571.6 549.1,584.6"/><polyline stroke-width="1.1" opacity="0.9" points="436.3,322.1 443.7,321.2 451.3,320.9 459.0,321.3 466.8,322.3 474.6,324.0 482.3,326.4 490.0,329.4 497.6,333.1 505.0,337.5 512.2,342.5 519.1,348.2 525.8,354.5 532.1,361.4 538.1,368.9 543.6,376.9 548.7,385.6 553.3,394.7 557.4,404.4 560.8,414.5 563.7,425.1 566.0,436.1 567.6,447.4 568.5,459.1 568.7,471.0 568.2,483.3 566.9,495.7 564.8,508.3 561.9,521.0 558.2,533.7 553.6,546.5 548.3,559.3 542.1,572.0 535.0,584.5 527.2,596.9"/><polyline stroke-width="1.1" opacity="0.9" points="437.7,325.6 445.2,325.3 452.8,325.7 460.4,326.8 468.1,328.5 475.7,330.8 483.2,333.9 490.6,337.6 497.8,341.9 504.8,346.9 511.5,352.5 517.9,358.8 524.0,365.6 529.7,373.1 535.0,381.1 539.8,389.6 544.2,398.6 547.9,408.1 551.1,418.1 553.7,428.5 555.7,439.3 557.0,450.4 557.6,461.9 557.5,473.6 556.6,485.5 555.0,497.6 552.6,509.9 549.5,522.2 545.5,534.6 540.7,547.0 535.0,559.4 528.6,571.6 521.3,583.7 513.2,595.6 504.3,607.3"/><polyline stroke-width="1.1" opacity="0.9" points="438.8,329.2 446.3,329.6 453.8,330.6 461.3,332.3 468.8,334.7 476.2,337.7 483.4,341.4 490.4,345.7 497.2,350.7 503.8,356.3 510.0,362.5 515.9,369.3 521.3,376.6 526.4,384.5 530.9,392.9 535.0,401.8 538.5,411.2 541.4,421.0 543.7,431.3 545.4,441.8 546.4,452.8 546.8,464.0 546.4,475.4 545.2,487.1 543.3,498.9 540.7,510.8 537.2,522.8 533.0,534.8 527.9,546.8 522.1,558.8 515.4,570.6 507.9,582.2 499.6,593.6 490.5,604.8 480.6,615.6"/><polyline stroke-width="1.1" opacity="0.9" points="439.6,332.8 447.0,333.9 454.4,335.6 461.8,338.0 469.0,341.0 476.1,344.6 482.9,348.9 489.6,353.9 495.9,359.4 501.9,365.5 507.6,372.2 512.8,379.5 517.7,387.3 522.0,395.6 525.8,404.4 529.1,413.6 531.7,423.3 533.8,433.3 535.2,443.7 536.0,454.4 536.0,465.3 535.4,476.5 534.0,487.9 531.9,499.4 528.9,511.0 525.3,522.7 520.8,534.3 515.5,545.9 509.4,557.5 502.5,568.8 494.9,580.0 486.4,591.0 477.1,601.6 467.1,611.9 456.2,621.8"/><polyline stroke-width="1.1" opacity="0.9" points="440.1,336.6 447.4,338.3 454.6,340.6 461.7,343.6 468.6,347.3 475.4,351.5 481.8,356.4 488.0,361.9 493.8,367.9 499.3,374.6 504.4,381.8 509.0,389.5 513.1,397.6 516.7,406.3 519.7,415.4 522.1,424.9 524.0,434.7 525.1,444.9 525.7,455.4 525.5,466.1 524.6,477.0 523.0,488.1 520.6,499.3 517.4,510.6 513.5,521.9 508.8,533.2 503.4,544.4 497.1,555.5 490.0,566.4 482.2,577.2 473.6,587.6 464.2,597.8 454.0,607.6 443.1,617.0 431.4,625.9"/><polyline stroke-width="1.1" opacity="0.9" points="440.2,340.4 447.3,342.7 454.3,345.6 461.1,349.2 467.7,353.5 474.1,358.3 480.1,363.7 485.8,369.7 491.0,376.3 495.9,383.4 500.3,391.0 504.2,399.0 507.6,407.5 510.4,416.5 512.7,425.8 514.3,435.4 515.2,445.4 515.5,455.7 515.1,466.1 514.0,476.8 512.2,487.6 509.6,498.5 506.2,509.4 502.1,520.4 497.2,531.3 491.6,542.2 485.1,552.9 477.9,563.4 470.0,573.7 461.2,583.7 451.7,593.4 441.4,602.7 430.5,611.5 418.8,620.0 406.4,627.8"/><polyline stroke-width="1.1" opacity="0.9" points="440.0,344.1 446.9,347.1 453.6,350.6 460.1,354.8 466.3,359.6 472.2,364.9 477.7,370.9 482.8,377.3 487.5,384.3 491.8,391.8 495.5,399.8 498.7,408.1 501.3,416.9 503.3,426.1 504.7,435.5 505.5,445.3 505.6,455.3 505.0,465.5 503.7,475.9 501.6,486.5 498.9,497.1 495.3,507.7 491.0,518.3 486.0,528.9 480.2,539.3 473.6,549.6 466.3,559.7 458.2,569.6 449.3,579.1 439.7,588.4 429.4,597.2 418.4,605.5 406.7,613.4 394.3,620.8 381.3,627.6"/><polyline stroke-width="1.1" opacity="0.9" points="439.5,347.9 446.1,351.4 452.5,355.5 458.6,360.2 464.3,365.5 469.7,371.4 474.7,377.8 479.2,384.7 483.3,392.1 486.9,399.9 489.9,408.1 492.3,416.7 494.2,425.7 495.4,435.0 496.0,444.6 495.9,454.4 495.1,464.3 493.6,474.5 491.4,484.7 488.5,495.0 484.8,505.3 480.3,515.6 475.1,525.8 469.2,535.9 462.5,545.8 455.0,555.5 446.8,564.9 437.9,574.1 428.3,582.8 417.9,591.1 406.9,599.0 395.2,606.4 382.8,613.2 369.8,619.5 356.3,625.1"/></svg><div class="tl"></div><div class="tr"></div><div class="foot" style="background:#1d2a3a"><div class="t" style="font-size:41pt">How the Internet Works</div><div class="sub">From a tap on your phone to a page on the screen</div><div class="row"><div class="q">You type an address, and a page appears. What happened in between?</div><div class="b"></div></div></div></div></section><section id="sec-01" style="page:s01"><div class="toc"><div class="h">Contents</div><a href="#s01-h1"><b>00</b><span>Start from something that already works</span><i>3</i></a><a href="#s01-h2"><b>01</b><span>The problem</span><i>3</i></a><a href="#s01-h3"><b>02</b><span>Build it yourself first</span><i>3</i></a><a href="#s01-h4"><b>03</b><span>Everything in this section</span><i>4</i></a><a class="s" href="#s01-h5"><span>3.1&ensp;Your phone and the router at home</span><i>5</i></a><a class="s" href="#s01-h6"><span>3.2&ensp;Your provider, and one address for the whole home</span><i>5</i></a><a class="s" href="#s01-h7"><span>3.3&ensp;Turning the name into an address</span><i>6</i></a><a class="s" href="#s01-h8"><span>3.4&ensp;Small pieces, passed hand to hand</span><i>6</i></a><a class="s" href="#s01-h9"><span>3.5&ensp;Distance is real</span><i>7</i></a><a class="s" href="#s01-h10"><span>3.6&ensp;Making sure all of it arrives</span><i>7</i></a><a class="s" href="#s01-h11"><span>3.7&ensp;Locking the conversation</span><i>8</i></a><a class="s" href="#s01-h12"><span>3.8&ensp;The server answers</span><i>9</i></a><a class="s" href="#s01-h13"><span>3.9&ensp;The browser draws the page</span><i>9</i></a><a class="s" href="#s01-h14"><span>3.10&ensp;What breaks, and where</span><i>10</i></a><a href="#s01-h15"><b>04</b><span>One-page recap</span><i>11</i></a><a href="#s01-h16"><b>05</b><span>Practice questions</span><i>12</i></a><a class="s" href="#s01-h17"><span>Answers</span><i>13</i></a><a href="#s01-h18"><b></b><span>Sources</span><i>13</i></a><a href="#s01-h19"><b></b><span>Terms from this section</span><i>14</i></a><p class="meta">Facts checked: December 2026</p></div><div class="text"><h2 id="s01-h1"><span class="n">00</span>Start from something that already works</h2>
+<p>You want a book from a shop in another city. You know the shop’s name, but the post office needs a street address, so you look it up. You write a letter with the shop’s address on the front and your own on the back. The letter passes through several sorting offices. None of them knows the whole route; each one only knows where to send it next. A few days later the book comes back.</p>
+<p>Opening a web page works in much the same way, in well under a second. You type <code>example.com</code> on your phone. The phone looks up an address, sends a small request, and a page comes back. This lesson follows that one request from your thumb to the page.</p>
+<h2 id="s01-h2"><span class="n">01</span>The problem</h2>
+<p>The page is stored on a <strong>server</strong>: a computer whose job is to wait for requests and answer them. It is an ordinary kind of computer, usually kept with many others in a <strong>data centre</strong>, a building with steady power, cooling and fast connections.</p>
+<p>Your phone and that server have never met, and that leaves five problems:</p>
+<ul>
+<li>No wire runs directly from one to the other.</li>
+<li>You know a name, but machines need an address.</li>
+<li>Millions of other people are using the same lines.</li>
+<li>Some of what is sent gets lost on the way.</li>
+<li>Strangers own the equipment in the middle, and they could read or change what passes.</li>
+</ul>
+<h2 id="s01-h3"><span class="n">02</span>Build it yourself first</h2>
+<p>Imagine there is no internet, and you have to invent it.</p>
+<p><strong>Join two computers.</strong> Run a cable between them and send signals. This works for two. For a whole house, running a cable between every pair soon becomes a mess.</p>
+<p><strong>Put a box in the middle.</strong> Every device connects to one box, and the box passes messages on. Now you have a <strong>network</strong>: devices joined so that they can send each other data.</p>
+<p><strong>Join the networks.</strong> Your neighbour has a network too. Connect your box to theirs, and theirs to the next. A box that passes messages from one network towards another is a <strong>router</strong>. For this to work, every device needs an address, and every message must carry the address it is going to.</p>
+<p><strong>Share the lines.</strong> One huge film would block a line for everybody else. So cut everything into small pieces and let the pieces take turns.</p>
+<p><strong>Repair and protect.</strong> Pieces go missing, so number them and send again any that do not arrive. Strangers carry them, so lock the contents.</p>
+<p>You have just invented the main parts of the internet. The word itself is short for a network of networks. Nobody owns all of it.</p>
+<div class="keep"><span class="lab">The one idea to keep</span>The internet only tries to pass small, addressed pieces of data from one network to the next. Names, order and secrecy are added on top.</div>
+<h2 id="s01-h4"><span class="n">03</span>Everything in this section</h2>
+<p>Here is the whole trip. The rest of the lesson walks along it from left to right.</p>
+<figure><svg viewBox="0 0 720 236" xmlns="http://www.w3.org/2000/svg" font-size="14" fill="var(--ink)">
+<defs><marker id="s01-g1-a-ink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L7.5 4L0 7.5Z" fill="var(--ink)" /></marker><marker id="s01-g1-a-accent" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L7.5 4L0 7.5Z" fill="var(--accent)" /></marker></defs>
+<text x="135.0" y="16" font-size="13" font-weight="500" fill="var(--muted)" text-anchor="middle">your home</text>
+<line x1="4" y1="28" x2="266" y2="28" stroke="var(--rule)" stroke-width="1.5" />
+<text x="435.0" y="16" font-size="13" font-weight="500" fill="var(--muted)" text-anchor="middle">companies that carry data</text>
+<line x1="304" y1="28" x2="566" y2="28" stroke="var(--rule)" stroke-width="1.5" />
+<text x="660.0" y="16" font-size="13" font-weight="500" fill="var(--muted)" text-anchor="middle">a data centre</text>
+<line x1="604" y1="28" x2="716" y2="28" stroke="var(--rule)" stroke-width="1.5" />
+<rect x="4" y="48" width="112" height="68" rx="6" fill="var(--tint-blue)" stroke="var(--blue)" stroke-width="1.5" />
+<text x="60.0" y="78" font-size="14" font-weight="600" fill="var(--ink)" text-anchor="middle">Your phone</text>
+<text x="60.0" y="99" font-size="13" font-weight="400" fill="var(--ink)" text-anchor="middle">192.0.2.23</text>
+<text x="60.0" y="140" font-size="12.5" font-weight="400" fill="var(--muted)" text-anchor="middle">asks for</text>
+<text x="60.0" y="157" font-size="12.5" font-weight="400" fill="var(--muted)" text-anchor="middle">the page</text>
+<rect x="154" y="48" width="112" height="68" rx="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5" />
+<text x="210.0" y="78" font-size="14" font-weight="600" fill="var(--ink)" text-anchor="middle">Home router</text>
+<text x="210.0" y="99" font-size="13" font-weight="400" fill="var(--ink)" text-anchor="middle">192.0.2.1</text>
+<text x="210.0" y="140" font-size="12.5" font-weight="400" fill="var(--muted)" text-anchor="middle">joins your home</text>
+<text x="210.0" y="157" font-size="12.5" font-weight="400" fill="var(--muted)" text-anchor="middle">to the outside</text>
+<rect x="304" y="48" width="112" height="68" rx="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5" />
+<text x="360.0" y="87" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle">Your provider</text>
+<text x="360.0" y="140" font-size="12.5" font-weight="400" fill="var(--muted)" text-anchor="middle">carries you</text>
+<text x="360.0" y="157" font-size="12.5" font-weight="400" fill="var(--muted)" text-anchor="middle">to the rest</text>
+<rect x="454" y="48" width="112" height="68" rx="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5" />
+<text x="510.0" y="87" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle">Other networks</text>
+<text x="510.0" y="140" font-size="12.5" font-weight="400" fill="var(--muted)" text-anchor="middle">pass it along,</text>
+<text x="510.0" y="157" font-size="12.5" font-weight="400" fill="var(--muted)" text-anchor="middle">often under a sea</text>
+<rect x="604" y="48" width="112" height="68" rx="6" fill="var(--tint-accent)" stroke="var(--accent)" stroke-width="1.5" />
+<text x="660.0" y="78" font-size="14" font-weight="600" fill="var(--ink)" text-anchor="middle">The server</text>
+<text x="660.0" y="99" font-size="13" font-weight="400" fill="var(--ink)" text-anchor="middle">203.0.113.80</text>
+<text x="660.0" y="140" font-size="12.5" font-weight="400" fill="var(--muted)" text-anchor="middle">keeps the page</text>
+<text x="660.0" y="157" font-size="12.5" font-weight="400" fill="var(--muted)" text-anchor="middle">and sends it</text>
+<line x1="121" y1="82" x2="149" y2="82" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#s01-g1-a-ink)" />
+<line x1="271" y1="82" x2="299" y2="82" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#s01-g1-a-ink)" />
+<line x1="421" y1="82" x2="449" y2="82" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#s01-g1-a-ink)" />
+<line x1="571" y1="82" x2="599" y2="82" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#s01-g1-a-ink)" />
+<polyline points="660,176 660,204 60,204 60,179" fill="none" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#s01-g1-a-accent)" />
+<text x="360" y="226" font-size="13" font-weight="500" fill="var(--accent)" text-anchor="middle">the page comes back in small pieces</text>
+</svg><figcaption><b>Figure 1.1</b>The whole trip. The numbers are addresses, explained next.</figcaption></figure>
+
+<h3 id="s01-h5"><span class="n">3.1</span>Your phone and the router at home</h3>
+<p><strong>Wi-Fi</strong> is a way to send data by radio over a short distance. It links your phone to the router in your home. Wi-Fi is only this first step: you can have perfect Wi-Fi and no internet, if the line leaving your home is broken.</p>
+<p>When the phone joins, the router normally gives it an <strong>IP address</strong>: the number that says where a device can be reached. IP stands for Internet Protocol, and a <strong>protocol</strong> is an agreed set of rules for talking. Our phone gets <code>192.0.2.23</code>. The router also tells it two more things: “send anything for the outside world to me”, and “ask this machine when you need to look up a name”.</p>
+<p>An address in this older style, called IPv4, is four numbers from 0 to 255. That allows about 4.3 billion addresses, too few for all the devices in the world. A newer style, IPv6, has vastly more. Both are in use today.</p>
+<div class="box"><span class="lab">Good to know</span><p>The addresses in this lesson come from ranges reserved for teaching, so they belong to nobody. In a real home, your phone’s address will often start with <code>192.168.</code> or <code>10.</code></p>
+</div>
+<h3 id="s01-h6"><span class="n">3.2</span>Your provider, and one address for the whole home</h3>
+<p>The line out of your home goes to your <strong>internet provider</strong>, the company you pay to connect you to everyone else. The provider commonly gives your home one outside address. Ours is <code>198.51.100.7</code>.</p>
+<p>But a home has many devices. If they all share one outside address, how does a reply find the right one? The router writes a number on each conversation, called a <strong>port</strong>, and notes which device it belongs to. When a reply comes back to port 40001, the router checks its table and hands it to the phone.</p>
+<figure><svg viewBox="0 0 720 236" xmlns="http://www.w3.org/2000/svg" font-size="14" fill="var(--ink)">
+<defs><marker id="s01-g2-a-ink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L7.5 4L0 7.5Z" fill="var(--ink)" /></marker></defs>
+<rect x="4" y="40" width="150" height="60" rx="6" fill="var(--tint-blue)" stroke="var(--blue)" stroke-width="1.5" />
+<text x="79" y="66" font-size="14" font-weight="600" fill="var(--ink)" text-anchor="middle">Phone</text>
+<text x="79" y="86" font-size="13" font-weight="400" fill="var(--ink)" text-anchor="middle">192.0.2.23</text>
+<rect x="4" y="136" width="150" height="60" rx="6" fill="var(--tint-blue)" stroke="var(--blue)" stroke-width="1.5" />
+<text x="79" y="162" font-size="14" font-weight="600" fill="var(--ink)" text-anchor="middle">Laptop</text>
+<text x="79" y="182" font-size="13" font-weight="400" fill="var(--ink)" text-anchor="middle">192.0.2.24</text>
+<rect x="214" y="4" width="276" height="228" rx="6" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.5" />
+<text x="352" y="34" font-size="14" font-weight="600" fill="var(--ink)" text-anchor="middle">Home router</text>
+<text x="352" y="54" font-size="13" font-weight="400" fill="var(--muted)" text-anchor="middle">keeps a small table</text>
+<rect x="234" y="74" width="236" height="44" rx="6" fill="var(--tint-accent)" stroke="var(--rule)" stroke-width="1.5" />
+<text x="250" y="101" font-size="13" font-weight="400" fill="var(--ink)" text-anchor="start">reply to 40001</text>
+<text x="454" y="101" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="end">to phone</text>
+<rect x="234" y="130" width="236" height="44" rx="6" fill="var(--tint-accent)" stroke="var(--rule)" stroke-width="1.5" />
+<text x="250" y="157" font-size="13" font-weight="400" fill="var(--ink)" text-anchor="start">reply to 40002</text>
+<text x="454" y="157" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="end">to laptop</text>
+<text x="352" y="206" font-size="13" font-weight="500" fill="var(--accent)" text-anchor="middle">outside address: 198.51.100.7</text>
+<line x1="159" y1="70" x2="209" y2="70" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#s01-g2-a-ink)" />
+<line x1="159" y1="166" x2="209" y2="166" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#s01-g2-a-ink)" />
+<rect x="550" y="74" width="166" height="100" rx="6" fill="var(--sand)" stroke="var(--ink)" stroke-width="1.5" />
+<text x="633" y="104" font-size="14" font-weight="600" fill="var(--ink)" text-anchor="middle">The internet</text>
+<text x="633" y="130" font-size="13" font-weight="400" fill="var(--ink)" text-anchor="middle">sees one address:</text>
+<text x="633" y="151" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle">198.51.100.7</text>
+<line x1="495" y1="124" x2="545" y2="124" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#s01-g2-a-ink)" />
+</svg><figcaption><b>Figure 1.2</b>Two devices share one outside address. The router’s table tells it who gets each reply.</figcaption></figure>
+
+<p>Think of an office with one street address. The port is the desk number, and the router is the person at reception who knows who sits where.</p>
+<h3 id="s01-h7"><span class="n">3.3</span>Turning the name into an address</h3>
+<p>The phone knows the name <code>example.com</code>. It needs the server’s IP address. The system that turns one into the other is <strong>DNS</strong>, the Domain Name System. It works like a phone book, but no single machine holds the whole book.</p>
+<p>Your phone asks a helper called a <strong>resolver</strong>, often run by your provider. If the resolver does not know, it asks three kinds of server in turn, and reads the name from right to left:</p>
+<ol>
+<li>A <strong>root server</strong> knows who looks after each ending, such as <code>.com</code>.</li>
+<li>A <strong>.com server</strong> knows who looks after <code>example.com</code>.</li>
+<li>The server that looks after <code>example.com</code> knows the actual address.</li>
+</ol>
+<figure><svg viewBox="0 0 720 280" xmlns="http://www.w3.org/2000/svg" font-size="14" fill="var(--ink)">
+<defs><marker id="s01-g3-a-ink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L7.5 4L0 7.5Z" fill="var(--ink)" /></marker><marker id="s01-g3-a-accent" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L7.5 4L0 7.5Z" fill="var(--accent)" /></marker></defs>
+<rect x="4" y="110" width="112" height="60" rx="6" fill="var(--tint-blue)" stroke="var(--blue)" stroke-width="1.5" />
+<text x="60" y="145" font-size="14" font-weight="600" fill="var(--ink)" text-anchor="middle">Your phone</text>
+<rect x="240" y="4" width="130" height="272" rx="6" fill="var(--tint-accent)" stroke="var(--accent)" stroke-width="1.5" />
+<text x="305" y="136" font-size="14" font-weight="600" fill="var(--ink)" text-anchor="middle">Resolver</text>
+<text x="305" y="156" font-size="13" font-weight="400" fill="var(--muted)" text-anchor="middle">does the asking</text>
+<rect x="550" y="4" width="166" height="60" rx="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5" />
+<text x="633" y="30" font-size="14" font-weight="600" fill="var(--ink)" text-anchor="middle">Root server</text>
+<text x="633" y="50" font-size="13" font-weight="400" fill="var(--muted)" text-anchor="middle">knows .com</text>
+<rect x="550" y="110" width="166" height="60" rx="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5" />
+<text x="633" y="136" font-size="14" font-weight="600" fill="var(--ink)" text-anchor="middle">.com server</text>
+<text x="633" y="156" font-size="13" font-weight="400" fill="var(--muted)" text-anchor="middle">knows example.com</text>
+<rect x="550" y="216" width="166" height="60" rx="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5" />
+<text x="633" y="242" font-size="14" font-weight="600" fill="var(--ink)" text-anchor="middle">example.com’s server</text>
+<text x="633" y="262" font-size="13" font-weight="400" fill="var(--muted)" text-anchor="middle">knows the answer</text>
+<text x="178" y="118" font-size="12.5" font-weight="400" fill="var(--ink)" text-anchor="middle">1 · example.com?</text>
+<line x1="121" y1="128" x2="235" y2="128" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#s01-g3-a-ink)" />
+<line x1="235" y1="152" x2="121" y2="152" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#s01-g3-a-accent)" />
+<text x="178" y="172" font-size="12.5" font-weight="500" fill="var(--accent)" text-anchor="middle">8 · 203.0.113.80</text>
+<text x="460" y="14" font-size="12.5" font-weight="400" fill="var(--ink)" text-anchor="middle">2 · example.com?</text>
+<line x1="375" y1="22" x2="545" y2="22" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#s01-g3-a-ink)" />
+<line x1="545" y1="44" x2="375" y2="44" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#s01-g3-a-accent)" />
+<text x="460" y="62" font-size="12.5" font-weight="500" fill="var(--accent)" text-anchor="middle">3 · ask the .com servers</text>
+<text x="460" y="120" font-size="12.5" font-weight="400" fill="var(--ink)" text-anchor="middle">4 · example.com?</text>
+<line x1="375" y1="128" x2="545" y2="128" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#s01-g3-a-ink)" />
+<line x1="545" y1="150" x2="375" y2="150" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#s01-g3-a-accent)" />
+<text x="460" y="168" font-size="12.5" font-weight="500" fill="var(--accent)" text-anchor="middle">5 · ask example.com’s server</text>
+<text x="460" y="226" font-size="12.5" font-weight="400" fill="var(--ink)" text-anchor="middle">6 · example.com?</text>
+<line x1="375" y1="234" x2="545" y2="234" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#s01-g3-a-ink)" />
+<line x1="545" y1="256" x2="375" y2="256" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#s01-g3-a-accent)" />
+<text x="460" y="274" font-size="12.5" font-weight="500" fill="var(--accent)" text-anchor="middle">7 · it is 203.0.113.80</text>
+</svg><figcaption><b>Figure 1.3</b>A full lookup. The phone asks once, and the resolver does the rest.</figcaption></figure>
+
+<p>Doing this every time would be slow, so answers are remembered for a while. A stored copy kept close by for next time is a <strong>cache</strong>. Each answer carries a time limit that says how long it may be kept. That is why, when a site moves to a new address, some people reach the old one until their copy runs out.</p>
+<h3 id="s01-h8"><span class="n">3.4</span>Small pieces, passed hand to hand</h3>
+<p>Now the phone can send. Everything it sends or receives travels as <strong>packets</strong>: small pieces of data, each with the sender’s and receiver’s addresses on the front.</p>
+<p>How small? Data is counted in <strong>bytes</strong>; one byte is about one letter of plain English. On most home and office networks a packet can be up to 1,500 bytes. At least 40 of those are normally used for addresses and other labels, which leaves up to 1,460 for the page itself. So a page of 5,000 bytes needs four packets: three full ones and a last one of 620.</p>
+<p>Each router on the way reads the address, looks at its own list of directions, and passes the packet to the next router. This is <strong>routing</strong>. No router plans the whole trip, and two packets from the same page may take different paths. If a cable is cut, the routers tell each other, and later packets go around the break when another way exists.</p>
+<div class="box"><span class="lab">In plain words</span><p>A packet is like a postcard, and each router is a sorting office. The office reads the address and picks the next office, and that is all it does. Precisely: a router forwards each packet on its own, towards its destination address, and does not promise that it will arrive. The picture stops there: real post offices rarely throw cards away, but a busy router does.</p>
+</div>
+<h3 id="s01-h9"><span class="n">3.5</span>Distance is real</h3>
+<p>There is no cloud up in the sky here. Between continents, nearly all data travels through <strong>undersea cables</strong>, which hold thin strands of glass called optical fibre. Flashes of light carry the data. The ITU, the United Nations agency for digital technologies, puts the share at about 99% of international traffic.</p>
+<p>Light in glass covers about 200,000 kilometres each second. That is fast, but you can feel it. Suppose our server is 8,000 km of cable away:</p>
+<ul>
+<li>One way: 8,000 ÷ 200,000 = 0.04 seconds, or 40 <strong>milliseconds</strong> (ms). A millisecond is a thousandth of a second.</li>
+<li>There and back, called a <strong>round trip</strong>: 80 ms.</li>
+</ul>
+<p>No faster phone can shorten that. The fix is to move the page closer. Many sites keep copies in many cities, and at 100 km of cable a round trip takes about 1 ms.</p>
+<h3 id="s01-h10"><span class="n">3.6</span>Making sure all of it arrives</h3>
+<p>Packets may be lost, or arrive out of order. <strong>TCP</strong>, the Transmission Control Protocol, is the set of rules the phone and the server use to fix that.</p>
+<p>They first greet each other, to check that both can send and hear. Then the data is numbered. The receiver reports what has arrived, and the sender sends again whatever goes unconfirmed. The routers in the middle do none of this. The work is done at the two ends.</p>
+<figure><svg viewBox="0 0 720 390" xmlns="http://www.w3.org/2000/svg" font-size="14" fill="var(--ink)">
+<defs><marker id="s01-g4-a-ink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L7.5 4L0 7.5Z" fill="var(--ink)" /></marker></defs>
+<rect x="140" y="4" width="576" height="40" rx="6" fill="var(--sand)" stroke="var(--ink)" stroke-width="1.5" />
+<text x="428" y="29" font-size="14" font-weight="400" fill="var(--ink)" text-anchor="middle">5,000 bytes of page</text>
+<text x="4" y="29" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="start">The page</text>
+<rect x="140" y="76" width="132" height="58" rx="6" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.5" />
+<path d="M140 102V82a6 6 0 0 1 6 -6H266a6 6 0 0 1 6 6V102Z" fill="var(--tint-accent)" stroke="var(--accent)" stroke-width="1.5" />
+<text x="206" y="94" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle">piece 1 of 4</text>
+<text x="206" y="122" font-size="13" font-weight="400" fill="var(--ink)" text-anchor="middle">1,460 bytes</text>
+<rect x="288" y="76" width="132" height="58" rx="6" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.5" />
+<path d="M288 102V82a6 6 0 0 1 6 -6H414a6 6 0 0 1 6 6V102Z" fill="var(--tint-accent)" stroke="var(--accent)" stroke-width="1.5" />
+<text x="354" y="94" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle">piece 2 of 4</text>
+<text x="354" y="122" font-size="13" font-weight="400" fill="var(--ink)" text-anchor="middle">1,460 bytes</text>
+<rect x="436" y="76" width="132" height="58" rx="6" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.5" />
+<path d="M436 102V82a6 6 0 0 1 6 -6H562a6 6 0 0 1 6 6V102Z" fill="var(--tint-accent)" stroke="var(--accent)" stroke-width="1.5" />
+<text x="502" y="94" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle">piece 3 of 4</text>
+<text x="502" y="122" font-size="13" font-weight="400" fill="var(--ink)" text-anchor="middle">1,460 bytes</text>
+<rect x="584" y="76" width="132" height="58" rx="6" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.5" />
+<path d="M584 102V82a6 6 0 0 1 6 -6H710a6 6 0 0 1 6 6V102Z" fill="var(--tint-accent)" stroke="var(--accent)" stroke-width="1.5" />
+<text x="650" y="94" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle">piece 4 of 4</text>
+<text x="650" y="122" font-size="13" font-weight="400" fill="var(--ink)" text-anchor="middle">620 bytes</text>
+<text x="4" y="101" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="start">Sent</text>
+<text x="4" y="119" font-size="12.5" font-weight="400" fill="var(--muted)" text-anchor="start">four packets</text>
+<rect x="140" y="166" width="132" height="58" rx="6" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.5" />
+<path d="M140 192V172a6 6 0 0 1 6 -6H266a6 6 0 0 1 6 6V192Z" fill="var(--tint-accent)" stroke="var(--accent)" stroke-width="1.5" />
+<text x="206" y="184" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle">piece 1 of 4</text>
+<text x="206" y="212" font-size="13" font-weight="400" fill="var(--ink)" text-anchor="middle">1,460 bytes</text>
+<rect x="288" y="166" width="132" height="58" rx="6" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.5" />
+<path d="M288 192V172a6 6 0 0 1 6 -6H414a6 6 0 0 1 6 6V192Z" fill="var(--tint-accent)" stroke="var(--accent)" stroke-width="1.5" />
+<text x="354" y="184" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle">piece 2 of 4</text>
+<text x="354" y="212" font-size="13" font-weight="400" fill="var(--ink)" text-anchor="middle">1,460 bytes</text>
+<rect x="436" y="166" width="132" height="58" rx="6" fill="var(--tint-red)" stroke="var(--red)" stroke-width="1.5" stroke-dasharray="5 4" />
+<text x="502" y="200" font-size="13" font-weight="600" fill="var(--red)" text-anchor="middle">3 is lost</text>
+<rect x="584" y="166" width="132" height="58" rx="6" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.5" />
+<path d="M584 192V172a6 6 0 0 1 6 -6H710a6 6 0 0 1 6 6V192Z" fill="var(--tint-accent)" stroke="var(--accent)" stroke-width="1.5" />
+<text x="650" y="184" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle">piece 4 of 4</text>
+<text x="650" y="212" font-size="13" font-weight="400" fill="var(--ink)" text-anchor="middle">620 bytes</text>
+<text x="4" y="191" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="start">Arrived</text>
+<text x="4" y="209" font-size="12.5" font-weight="400" fill="var(--muted)" text-anchor="start">three packets</text>
+<rect x="436" y="256" width="132" height="58" rx="6" fill="var(--paper)" stroke="var(--green)" stroke-width="1.5" />
+<path d="M436 282V262a6 6 0 0 1 6 -6H562a6 6 0 0 1 6 6V282Z" fill="var(--tint-green)" stroke="var(--green)" stroke-width="1.5" />
+<text x="502" y="274" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle">piece 3 of 4</text>
+<text x="502" y="302" font-size="13" font-weight="400" fill="var(--ink)" text-anchor="middle">1,460 bytes</text>
+<text x="4" y="281" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="start">Sent again</text>
+<text x="4" y="299" font-size="12.5" font-weight="400" fill="var(--muted)" text-anchor="start">only what is missing</text>
+<rect x="140" y="346" width="576" height="40" rx="6" fill="var(--tint-green)" stroke="var(--green)" stroke-width="1.5" />
+<text x="428" y="371" font-size="14" font-weight="400" fill="var(--ink)" text-anchor="middle">5,000 bytes, complete and in order</text>
+<text x="4" y="371" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="start">The browser gets</text>
+</svg><figcaption><b>Figure 1.4</b>Piece 3 goes missing and is sent again. The browser never sees the gap. (TCP really numbers every byte; whole pieces are easier to picture.)</figcaption></figure>
+
+<h3 id="s01-h11"><span class="n">3.7</span>Locking the conversation</h3>
+<p>A postcard can be read by anyone who handles it. The <strong>S</strong> in <strong>HTTPS</strong> stands for secure. HTTP is the set of rules for asking for a page and answering; HTTPS is the same conversation inside a lock. The lock is a protocol called <strong>TLS</strong>, and it does three jobs:</p>
+<ul>
+<li><strong>Secret:</strong> the contents are scrambled, so that only the two ends can read them. This is <strong>encryption</strong>. To unscramble them you need a secret number, the <strong>key</strong>. Each end sends the other a number and keeps a second number to itself. From these, both ends work out the same key. A stranger who sees only the two numbers that were sent cannot.</li>
+<li><strong>Unchanged:</strong> if anyone alters the data on the way, the other end notices.</li>
+<li><strong>Really them:</strong> the server shows a <strong>certificate</strong>, a digital identity card for its name, signed by an organisation your phone already trusts.</li>
+</ul>
+<div class="box"><span class="lab">Watch out</span><p>The lock proves you are talking to the owner of that name, in private. It does not prove that the owner is honest. A cheat can get a certificate for a name of their own, so read the name itself with care.</p>
+</div>
+<h3 id="s01-h12"><span class="n">3.8</span>The server answers</h3>
+<p>With the line open and locked, the phone sends the real request. In words: “Please give me the front page of example.com.” The server finds the page or builds it, and replies with a <strong>status code</strong>, a number that sums up the result, followed by the page.</p>
+<p>You have probably met one already. <code>200</code> means all is well. <code>404</code> means the server was reached but has no such page. Codes that start with 5 mean the server itself had trouble.</p>
+<p>Now count the trips. Each round trip to our server takes 80 ms:</p>
+<figure><svg viewBox="0 0 720 364" xmlns="http://www.w3.org/2000/svg" font-size="14" fill="var(--ink)">
+<defs><marker id="s01-g5-a-ink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L7.5 4L0 7.5Z" fill="var(--ink)" /></marker><marker id="s01-g5-a-accent" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L7.5 4L0 7.5Z" fill="var(--accent)" /></marker></defs>
+<text x="200" y="18" font-size="14" font-weight="600" fill="var(--ink)" text-anchor="middle">Your phone</text>
+<text x="540" y="18" font-size="14" font-weight="600" fill="var(--ink)" text-anchor="middle">Server</text>
+<rect x="4" y="32" width="712" height="104" rx="6" fill="var(--tint-accent)" />
+<text x="22" y="80" font-size="14" font-weight="600" fill="var(--ink)" text-anchor="start">Connect</text>
+<text x="22" y="100" font-size="13" font-weight="400" fill="var(--muted)" text-anchor="start">TCP</text>
+<line x1="204" y1="60" x2="536" y2="78" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#s01-g5-a-ink)" />
+<text x="370" y="56" font-size="13" font-weight="500" fill="var(--ink)" text-anchor="middle">Can we talk?</text>
+<line x1="536" y1="98" x2="204" y2="116" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#s01-g5-a-accent)" />
+<text x="370" y="94" font-size="13" font-weight="500" fill="var(--accent)" text-anchor="middle">Yes. Can you hear me?</text>
+<text x="698" y="80" font-size="13" font-weight="400" fill="var(--muted)" text-anchor="end">1 round trip</text>
+<text x="698" y="100" font-size="14" font-weight="600" fill="var(--ink)" text-anchor="end">80 ms</text>
+<rect x="4" y="144" width="712" height="104" rx="6" fill="var(--sand)" />
+<text x="22" y="192" font-size="14" font-weight="600" fill="var(--ink)" text-anchor="start">Lock</text>
+<text x="22" y="212" font-size="13" font-weight="400" fill="var(--muted)" text-anchor="start">TLS</text>
+<line x1="204" y1="172" x2="536" y2="190" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#s01-g5-a-ink)" />
+<text x="370" y="168" font-size="13" font-weight="500" fill="var(--ink)" text-anchor="middle">Hello, here is my number for the key</text>
+<line x1="536" y1="210" x2="204" y2="228" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#s01-g5-a-accent)" />
+<text x="370" y="206" font-size="13" font-weight="500" fill="var(--accent)" text-anchor="middle">My number, and my certificate</text>
+<text x="698" y="192" font-size="13" font-weight="400" fill="var(--muted)" text-anchor="end">1 round trip</text>
+<text x="698" y="212" font-size="14" font-weight="600" fill="var(--ink)" text-anchor="end">80 ms</text>
+<rect x="4" y="256" width="712" height="104" rx="6" fill="var(--tint-accent)" />
+<text x="22" y="304" font-size="14" font-weight="600" fill="var(--ink)" text-anchor="start">Ask</text>
+<text x="22" y="324" font-size="13" font-weight="400" fill="var(--muted)" text-anchor="start">HTTP</text>
+<line x1="204" y1="284" x2="536" y2="302" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#s01-g5-a-ink)" />
+<text x="370" y="280" font-size="13" font-weight="500" fill="var(--ink)" text-anchor="middle">Please send the page</text>
+<line x1="536" y1="322" x2="204" y2="340" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#s01-g5-a-accent)" />
+<text x="370" y="318" font-size="13" font-weight="500" fill="var(--accent)" text-anchor="middle">200 OK, here it is</text>
+<text x="698" y="304" font-size="13" font-weight="400" fill="var(--muted)" text-anchor="end">1 round trip</text>
+<text x="698" y="324" font-size="14" font-weight="600" fill="var(--ink)" text-anchor="end">80 ms</text>
+<line x1="200" y1="32" x2="200" y2="360" stroke="var(--ink)" stroke-width="1.5" />
+<line x1="540" y1="32" x2="540" y2="360" stroke="var(--ink)" stroke-width="1.5" />
+</svg><figcaption><b>Figure 1.5</b>Three round trips before the page starts to arrive: 3 × 80 = 240 ms, plus the name lookup.</figcaption></figure>
+
+<p>A server 100 km away would need about 3 ms for the same three trips. This is why distance matters so much. A newer version, HTTP/3, uses a different set of rules called QUIC in place of TCP, and does the greeting and the locking together to save a trip.</p>
+<h3 id="s01-h13"><span class="n">3.9</span>The browser draws the page</h3>
+<p>What arrives is not a picture. It is text with instructions, written in <strong>HTML</strong>, the language that says what each part of a page is: a title, a paragraph, an image. A second language, <strong>CSS</strong>, says how it should look. A third, <strong>JavaScript</strong>, lets the page react to you.</p>
+<p>Your <strong>browser</strong>, the app that opens web pages, turns the text into a tree of parts, works out the size and place of each, and paints them as <strong>pixels</strong>, the tiny dots that make up a screen.</p>
+<figure><svg viewBox="0 0 720 190" xmlns="http://www.w3.org/2000/svg" font-size="14" fill="var(--ink)">
+<defs><marker id="s01-g6-a-ink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L7.5 4L0 7.5Z" fill="var(--ink)" /></marker></defs>
+<rect x="4" y="4" width="154" height="150" rx="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5" />
+<text x="81" y="180" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle">1 · Text arrives</text>
+<line x1="163" y1="79" x2="185" y2="79" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#s01-g6-a-ink)" />
+<rect x="190" y="4" width="154" height="150" rx="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5" />
+<text x="267" y="180" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle">2 · It becomes a tree</text>
+<line x1="349" y1="79" x2="371" y2="79" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#s01-g6-a-ink)" />
+<rect x="376" y="4" width="154" height="150" rx="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5" />
+<text x="453" y="180" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle">3 · Boxes get places</text>
+<line x1="535" y1="79" x2="557" y2="79" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#s01-g6-a-ink)" />
+<rect x="562" y="4" width="154" height="150" rx="6" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.5" />
+<text x="639" y="180" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle">4 · Pixels are painted</text>
+<text x="18" y="48" font-size="12.5" font-weight="400" fill="var(--ink)" text-anchor="start" font-family="Menlo, Consolas, monospace">&lt;h1&gt;Hello&lt;/h1&gt;</text>
+<text x="18" y="78" font-size="12.5" font-weight="400" fill="var(--ink)" text-anchor="start" font-family="Menlo, Consolas, monospace">&lt;p&gt;Welcome&lt;/p&gt;</text>
+<text x="18" y="108" font-size="12.5" font-weight="400" fill="var(--ink)" text-anchor="start" font-family="Menlo, Consolas, monospace">&lt;img ...&gt;</text>
+<rect x="237" y="20" width="60" height="28" rx="6" fill="var(--sand)" stroke="var(--ink)" stroke-width="1.5" />
+<text x="267" y="39" font-size="13" font-weight="400" fill="var(--ink)" text-anchor="middle">page</text>
+<path d="M267 48V74M221 98V74H313V98" fill="none" stroke="var(--ink)" stroke-width="1.5" />
+<line x1="267" y1="74" x2="267" y2="98" stroke="var(--ink)" stroke-width="1.5" />
+<rect x="201" y="98" width="40" height="28" rx="6" fill="var(--tint-accent)" stroke="var(--accent)" stroke-width="1.5" />
+<text x="221" y="117" font-size="13" font-weight="400" fill="var(--ink)" text-anchor="middle">title</text>
+<rect x="247" y="98" width="40" height="28" rx="6" fill="var(--tint-accent)" stroke="var(--accent)" stroke-width="1.5" />
+<text x="267" y="117" font-size="13" font-weight="400" fill="var(--ink)" text-anchor="middle">text</text>
+<rect x="293" y="98" width="40" height="28" rx="6" fill="var(--tint-accent)" stroke="var(--accent)" stroke-width="1.5" />
+<text x="313" y="117" font-size="13" font-weight="400" fill="var(--ink)" text-anchor="middle">pic</text>
+<rect x="394" y="20" width="118" height="24" rx="6" fill="var(--paper)" stroke="var(--blue)" stroke-width="1.5" stroke-dasharray="4 3" />
+<rect x="394" y="54" width="118" height="16" rx="6" fill="var(--paper)" stroke="var(--blue)" stroke-width="1.5" stroke-dasharray="4 3" />
+<rect x="394" y="80" width="118" height="56" rx="6" fill="var(--paper)" stroke="var(--blue)" stroke-width="1.5" stroke-dasharray="4 3" />
+<text x="580" y="40" font-size="20" font-weight="600" fill="var(--ink)" text-anchor="start">Hello</text>
+<text x="580" y="67" font-size="13" font-weight="400" fill="var(--ink)" text-anchor="start">Welcome</text>
+<rect x="580" y="80" width="118" height="56" fill="var(--tint-blue)" /><circle cx="676" cy="98" r="8" fill="var(--sand)" /><path d="M580 136L616 100L642 124L658 110L684 136Z" fill="var(--blue)" />
+</svg><figcaption><b>Figure 1.6</b>From text to pixels. The browser can start before everything has arrived.</figcaption></figure>
+
+<p>The page may also name other files, such as pictures. Each is a new request, sometimes to a new server with its own name to look up. That is why text often shows first and pictures drop in later.</p>
+<h3 id="s01-h14"><span class="n">3.10</span>What breaks, and where</h3>
+<p>When a page will not open, each step fails in its own way. Read the table from the top and you have a method for finding the fault.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>If it breaks, you may see</th>
+<th>A quick test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wi-Fi</td>
+<td>No Wi-Fi sign; nothing opens</td>
+<td>Move closer to the router</td>
+</tr>
+<tr>
+<td>Provider</td>
+<td>Wi-Fi looks fine; nothing opens</td>
+<td>Try mobile data</td>
+</tr>
+<tr>
+<td>DNS</td>
+<td>“Server not found”</td>
+<td>Try another site, check the spelling</td>
+</tr>
+<tr>
+<td>A cable or route</td>
+<td>Some far sites slow or missing</td>
+<td>Try a site hosted nearby</td>
+</tr>
+<tr>
+<td>HTTPS</td>
+<td>A warning about the certificate</td>
+<td>Check your phone’s date; do not click past it</td>
+</tr>
+<tr>
+<td>Server</td>
+<td>A code such as 500 or 503</td>
+<td>Wait, then try again</td>
+</tr>
+<tr>
+<td>Page</td>
+<td>Code 404, or missing pictures</td>
+<td>Check the address, reload</td>
+</tr>
+</tbody>
+</table>
+<h2 class="fresh" id="s01-h15"><span class="n">04</span>One-page recap</h2>
+<p><strong>The story in eight lines</strong></p>
+<ol>
+<li>Your phone joins the router by Wi-Fi and gets an IP address.</li>
+<li>The router shares one outside address among all your devices, using ports.</li>
+<li>DNS turns <code>example.com</code> into an address such as <code>203.0.113.80</code>.</li>
+<li>Data is cut into packets. Routers pass each one along, a step at a time.</li>
+<li>Between continents, packets travel as light through undersea cables.</li>
+<li>TCP numbers the data and sends again whatever is lost.</li>
+<li>TLS, the S in HTTPS, keeps it secret and unchanged, and checks the server’s name.</li>
+<li>The server answers with a code and the page, and the browser draws it.</li>
+</ol>
+<p><strong>Numbers worth knowing</strong></p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IPv4 addresses</td>
+<td>about 4.3 billion</td>
+</tr>
+<tr>
+<td>Usual largest packet</td>
+<td>1,500 bytes</td>
+</tr>
+<tr>
+<td>Speed of light in fibre</td>
+<td>about 200,000 km a second</td>
+</tr>
+<tr>
+<td>Round trip over 8,000 km of cable</td>
+<td>about 80 ms</td>
+</tr>
+<tr>
+<td>Round trips before a new HTTPS page starts (TCP)</td>
+<td>3, plus DNS</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Easy to mix up</strong></p>
+<ul>
+<li><strong>Wi-Fi and internet:</strong> Wi-Fi is the radio link inside your home. The internet is everything beyond it.</li>
+<li><strong>Name and address:</strong> <code>example.com</code> is for people. <code>203.0.113.80</code> is for machines.</li>
+<li><strong>IP and TCP:</strong> IP tries to deliver each packet. TCP notices what is missing and repairs it.</li>
+<li><strong>Locked and honest:</strong> HTTPS protects the conversation. It does not vouch for the person at the other end.</li>
+</ul>
+<p><strong>Left out, for a next lesson:</strong> how routers learn their directions, how phones use mobile data, and how the lock works inside.</p>
+<h2 class="fresh" id="s01-h16"><span class="n">05</span>Practice questions</h2>
+<p><strong>1.</strong> Your phone shows full Wi-Fi, but no site opens on any device at home. Mobile data works. Where is the fault most likely?</p>
+<ul class="opt">
+<li>A. In the server of the site you want</li>
+<li>B. Between your router and your provider</li>
+<li>C. In your phone’s browser</li>
+<li>D. In the site’s certificate</li>
+</ul>
+<p><strong>2.</strong> A page is 4,000 bytes, and each packet can carry 1,460 bytes of it. How many packets are needed?</p>
+<ul class="opt">
+<li>A. 1</li>
+<li>B. 2</li>
+<li>C. 3</li>
+<li>D. 4</li>
+</ul>
+<p><strong>3.</strong> One packet of a page is lost halfway across an ocean. What happens over TCP?</p>
+<ul class="opt">
+<li>A. The page appears with a hole in it</li>
+<li>B. The router that lost it sends it again</li>
+<li>C. The whole page must be sent again from the start</li>
+<li>D. The server sends the missing data again</li>
+</ul>
+<p><strong>4.</strong> A site moves to a new address. You reach the new one, but a friend still reaches the old one for an hour. Why?</p>
+<ul class="opt">
+<li>A. Your friend’s resolver still has the old answer in its cache</li>
+<li>B. Your friend’s Wi-Fi is slower</li>
+<li>C. The undersea cable has not been updated</li>
+<li>D. Your friend’s phone uses a different port</li>
+</ul>
+<p><strong>5.</strong> A shop’s page uses HTTPS and opens with no warning. What do you know for certain?</p>
+<ul class="opt">
+<li>A. The people who run the shop are honest</li>
+<li>B. The shop’s server is close to your home</li>
+<li>C. The line is private and the name was checked</li>
+<li>D. The page will load every time you visit</li>
+</ul>
+<h3 class="ans" id="s01-h17">Answers</h3>
+<p><strong>1. B.</strong> Every device at home fails while Wi-Fi is fine, so the fault lies just past the Wi-Fi: the router’s outside line or the provider.</p>
+<ul class="opt">
+<li>A: this would stop one site, not all of them.</li>
+<li>C: this would affect one phone, not every device.</li>
+<li>D: this would give a warning on one site.</li>
+</ul>
+<p><strong>2. C.</strong> Three packets can carry 3 × 1,460 = 4,380 bytes, so the third is partly empty.</p>
+<ul class="opt">
+<li>A: one packet carries 1,460 bytes, about a third of the page.</li>
+<li>B: two carry 2,920 bytes, which leaves 1,080 behind.</li>
+<li>D: one more than needed.</li>
+</ul>
+<p><strong>3. D.</strong> The server gets no confirmation for that data, so it sends it again.</p>
+<ul class="opt">
+<li>A: TCP hands data to the browser complete and in order.</li>
+<li>B: routers pass packets on; they do not keep copies to send later.</li>
+<li>C: only the missing part is repeated.</li>
+</ul>
+<p><strong>4. A.</strong> DNS answers are kept until their time limit runs out, and copies in different places run out at different times.</p>
+<ul class="opt">
+<li>B: slow Wi-Fi changes the speed, not the address.</li>
+<li>C: cables carry light and know nothing of names.</li>
+<li>D: a port keeps conversations apart; it does not choose the site.</li>
+</ul>
+<p><strong>5. C.</strong> That is what TLS checks and protects.</p>
+<ul class="opt">
+<li>A: a dishonest person can get a certificate for a name they own.</li>
+<li>B: HTTPS says nothing about distance.</li>
+<li>D: a locked line can still break, and a server can still fail.</li>
+</ul>
+<h2 id="s01-h18">Sources</h2>
+<p>Read in December 2026. The explanations and figures here are our own.</p>
+<ul>
+<li>Addresses and packets: <a href="https://www.rfc-editor.org/rfc/rfc791">RFC 791, Internet Protocol</a>; <a href="https://www.rfc-editor.org/rfc/rfc8200">RFC 8200, IPv6</a>; <a href="https://www.rfc-editor.org/rfc/rfc894">RFC 894, IP over Ethernet</a></li>
+<li>Home networks: <a href="https://www.rfc-editor.org/rfc/rfc1918">RFC 1918, private addresses</a>; <a href="https://www.rfc-editor.org/rfc/rfc2132">RFC 2132, what a router can tell a new device</a>; <a href="https://www.rfc-editor.org/rfc/rfc3022">RFC 3022, sharing one address</a></li>
+<li>Names: <a href="https://www.rfc-editor.org/rfc/rfc1034">RFC 1034, Domain Names</a>; <a href="https://www.rfc-editor.org/rfc/rfc9499">RFC 9499, DNS words</a>; <a href="https://www.iana.org/domains/root/servers">IANA, root servers</a>; <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name">MDN, What is a domain name?</a></li>
+<li>Routes between networks: <a href="https://www.rfc-editor.org/rfc/rfc4271">RFC 4271, BGP</a></li>
+<li>Distance: <a href="https://www.itu.int/en/mediacentre/backgrounders/pages/submarine-cable-resilience.aspx">ITU, submarine cable resilience</a>; <a href="https://resources.telegeography.com/2023-mythbusting-part-3">TeleGeography, the 99% figure checked</a>; <a href="https://resources.telegeography.com/the-speed-of-light-never-changes-except-when-it-does">TeleGeography, the speed of light in fibre</a></li>
+<li>Delivery and locking: <a href="https://www.rfc-editor.org/rfc/rfc9293">RFC 9293, TCP</a>; <a href="https://www.rfc-editor.org/rfc/rfc9846">RFC 9846, TLS 1.3</a>; <a href="https://www.rfc-editor.org/rfc/rfc9000">RFC 9000, QUIC</a>; <a href="https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Transport_Layer_Security">MDN, TLS and certificates</a></li>
+<li>Web pages: <a href="https://www.rfc-editor.org/rfc/rfc9110">RFC 9110, HTTP</a>; <a href="https://www.rfc-editor.org/rfc/rfc9114">RFC 9114, HTTP/3</a>; <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status">MDN, status codes</a>; <a href="https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work">MDN, How browsers work</a></li>
+<li>Teaching names and numbers: <a href="https://www.iana.org/help/example-domains">IANA, example domains</a>; <a href="https://www.rfc-editor.org/rfc/rfc5737">RFC 5737, addresses for documentation</a></li>
+</ul>
+<h2 id="s01-h19">Terms from this section</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Plain meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Browser</td>
+<td>The app that asks for web pages and draws them.</td>
+</tr>
+<tr>
+<td>Byte</td>
+<td>A small unit of data, about one letter of plain English.</td>
+</tr>
+<tr>
+<td>Cache</td>
+<td>A stored copy kept close by, so that the next use is quicker.</td>
+</tr>
+<tr>
+<td>Certificate</td>
+<td>A digital identity card that shows a server really holds its name.</td>
+</tr>
+<tr>
+<td>CSS</td>
+<td>The language that says how a web page should look.</td>
+</tr>
+<tr>
+<td>Data centre</td>
+<td>A building that houses many servers, with steady power and fast connections.</td>
+</tr>
+<tr>
+<td>DNS</td>
+<td>The Domain Name System, which turns names into IP addresses.</td>
+</tr>
+<tr>
+<td>Encryption</td>
+<td>Scrambling data so that only the intended reader can read it.</td>
+</tr>
+<tr>
+<td>HTML</td>
+<td>The language that says what each part of a web page is.</td>
+</tr>
+<tr>
+<td>HTTP</td>
+<td>The rules for asking for a web page and answering.</td>
+</tr>
+<tr>
+<td>HTTPS</td>
+<td>HTTP carried inside a TLS lock.</td>
+</tr>
+<tr>
+<td>Internet provider</td>
+<td>The company that connects your home to the rest of the internet.</td>
+</tr>
+<tr>
+<td>IP address</td>
+<td>The number that says where a device can be reached.</td>
+</tr>
+<tr>
+<td>JavaScript</td>
+<td>The language that lets a web page react to you.</td>
+</tr>
+<tr>
+<td>Key</td>
+<td>The secret number needed to read encrypted data.</td>
+</tr>
+<tr>
+<td>Millisecond</td>
+<td>A thousandth of a second, written ms.</td>
+</tr>
+<tr>
+<td>Network</td>
+<td>Devices joined so that they can send each other data.</td>
+</tr>
+<tr>
+<td>Packet</td>
+<td>A small piece of data with the sender’s and receiver’s addresses on it.</td>
+</tr>
+<tr>
+<td>Pixel</td>
+<td>One of the tiny dots that make up a screen.</td>
+</tr>
+<tr>
+<td>Port</td>
+<td>A number that keeps separate conversations on one address apart.</td>
+</tr>
+<tr>
+<td>Protocol</td>
+<td>An agreed set of rules for talking.</td>
+</tr>
+<tr>
+<td>Resolver</td>
+<td>The helper that looks up a name in DNS for you.</td>
+</tr>
+<tr>
+<td>Root server</td>
+<td>A DNS server that knows who looks after each ending, such as .com.</td>
+</tr>
+<tr>
+<td>Round trip</td>
+<td>The time for a message to go there and an answer to come back.</td>
+</tr>
+<tr>
+<td>Router</td>
+<td>A box that passes packets from one network towards another.</td>
+</tr>
+<tr>
+<td>Routing</td>
+<td>Choosing the next step for each packet on its way to its address.</td>
+</tr>
+<tr>
+<td>Server</td>
+<td>A computer whose job is to wait for requests and answer them.</td>
+</tr>
+<tr>
+<td>Status code</td>
+<td>A number in the server’s answer that sums up the result.</td>
+</tr>
+<tr>
+<td>TCP</td>
+<td>The rules that number data and send lost parts again.</td>
+</tr>
+<tr>
+<td>TLS</td>
+<td>The rules that keep a connection secret and unchanged, and check who the server is.</td>
+</tr>
+<tr>
+<td>Undersea cable</td>
+<td>A cable on the sea floor that carries data between lands as light.</td>
+</tr>
+<tr>
+<td>Wi-Fi</td>
+<td>A way to send data by radio over a short distance.</td>
+</tr>
+</tbody>
+</table></div></section></body></html>
